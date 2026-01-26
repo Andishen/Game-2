@@ -1,225 +1,457 @@
 export default function Events() {
-  const events = [
+  // Phase 0: Growth Events (Mild positive effects)
+  const growthEventChains = [
     {
-      assetClass: 'Stock 1',
-      growthEvents: [
+      name: 'Tech Innovation Boom',
+      events: [
         {
-          description:
-            'Tech boom driven by AI innovations leads to a 20% surge in tech stocks.',
-          percentage: 1.2,
-          change: 20,
-          sector: 'Tech',
+          description: 'Major tech companies announce breakthrough AI developments, sparking investor excitement.',
+          sectors: [
+            { name: 'Stock 1', percentage: 1.12, change: 12 },
+            { name: 'Stock 2', percentage: 1.08, change: 8 },
+          ],
         },
         {
-          description:
-            'A major tech company announces record profits, boosting investor confidence.',
-          percentage: 1.15,
-          change: 15,
-          sector: 'Tech',
-        },
-      ],
-      minorDrops: [
-        {
-          description:
-            'New government regulations on data privacy cause a temporary dip in the tech sector.',
-          percentage: 0.95,
-          change: -5,
-          sector: 'Tech',
+          description: 'The AI revolution spreads to healthcare and finance sectors, creating widespread optimism.',
+          sectors: [
+            { name: 'Stock 1', percentage: 1.15, change: 15 },
+            { name: 'Stock 2', percentage: 1.10, change: 10 },
+            { name: 'Bonds', percentage: 1.03, change: 3 },
+          ],
         },
         {
-          description:
-            'Fears of a recession lead to a slight sell-off in the stock market.',
-          percentage: 0.9,
-          change: -10,
-          sector: 'All',
-        },
-      ],
-      majorCrashes: [
-        {
-          description:
-            'A widespread cyberattack on major tech infrastructure causes a market crash, with tech stocks plummeting by 40%.',
-          percentage: 0.6,
-          change: -40,
-          sector: 'Tech',
+          description: 'Tech stocks reach new heights as institutional investors pour money into innovation.',
+          sectors: [
+            { name: 'Stock 1', percentage: 1.18, change: 18 },
+            { name: 'Crypto', percentage: 1.10, change: 10 },
+          ],
         },
       ],
     },
     {
-      assetClass: 'Stock 2',
-      growthEvents: [
+      name: 'Economic Expansion',
+      events: [
         {
-          description:
-            'Breakthroughs in renewable energy technology cause a rally in green energy stocks.',
-          percentage: 1.18,
-          change: 18,
-          sector: 'Energy',
+          description: 'Strong GDP growth and low unemployment boost consumer confidence across all markets.',
+          sectors: [
+            { name: 'Stock 1', percentage: 1.10, change: 10 },
+            { name: 'Stock 2', percentage: 1.10, change: 10 },
+            { name: 'Real Estate', percentage: 1.08, change: 8 },
+          ],
         },
         {
-          description:
-            'A new healthcare bill is passed, leading to a surge in pharmaceutical stock prices.',
-          percentage: 1.25,
-          change: 25,
-          sector: 'Healthcare',
-        },
-      ],
-      minorDrops: [
-        {
-          description:
-            'An international trade dispute disrupts supply chains, causing a drop in manufacturing stocks.',
-          percentage: 0.88,
-          change: -12,
-          sector: 'Manufacturing',
+          description: 'Corporate earnings exceed expectations, driving stock market rallies.',
+          sectors: [
+            { name: 'Stock 1', percentage: 1.12, change: 12 },
+            { name: 'Stock 2', percentage: 1.12, change: 12 },
+            { name: 'Bonds', percentage: 1.02, change: 2 },
+          ],
         },
         {
-          description:
-            'Inflationary pressures lead to a volatile and unpredictable market.',
-          percentage: 0.92,
-          change: -8,
-          sector: 'All',
+          description: 'Real estate markets surge as demand for commercial and residential properties increases.',
+          sectors: [
+            { name: 'Real Estate', percentage: 1.15, change: 15 },
+            { name: 'Stock 2', percentage: 1.05, change: 5 },
+          ],
         },
-      ],
-      majorCrashes: [
         {
-          description:
-            'A global pandemic triggers a massive economic downturn, leading to a 50% crash in the stock market.',
-          percentage: 0.5,
-          change: -50,
-          sector: 'All',
+          description: 'The economic boom creates a positive feedback loop, lifting all asset classes.',
+          sectors: [
+            { name: 'Stock 1', percentage: 1.08, change: 8 },
+            { name: 'Stock 2', percentage: 1.08, change: 8 },
+            { name: 'Real Estate', percentage: 1.05, change: 5 },
+            { name: 'Bonds', percentage: 1.03, change: 3 },
+          ],
         },
       ],
     },
     {
-      assetClass: 'Real Estate',
-      growthEvents: [
+      name: 'Green Energy Revolution',
+      events: [
         {
-          description:
-            'A growing population and housing shortage drive up property values.',
-          percentage: 1.1,
-          change: 10,
-          sector: 'Real Estate',
+          description: 'Breakthrough in renewable energy technology attracts massive investment.',
+          sectors: [
+            { name: 'Stock 2', percentage: 1.20, change: 20 },
+            { name: 'Stock 1', percentage: 1.05, change: 5 },
+          ],
         },
         {
-          description:
-            'A new development project in a major city boosts commercial real estate values.',
-          percentage: 1.12,
-          change: 12,
-          sector: 'Real Estate',
-        },
-      ],
-      minorDrops: [
-        {
-          description:
-            'The central bank raises interest rates, making mortgages more expensive and cooling the housing market.',
-          percentage: 0.93,
-          change: -7,
-          sector: 'Real Estate',
+          description: 'Governments worldwide announce ambitious green energy initiatives and subsidies.',
+          sectors: [
+            { name: 'Stock 2', percentage: 1.15, change: 15 },
+            { name: 'Real Estate', percentage: 1.08, change: 8 },
+          ],
         },
         {
-          description:
-            'A natural disaster damages a significant number of properties, leading to a localized drop in value.',
-          percentage: 0.8,
-          change: -20,
-          sector: 'Real Estate',
-        },
-      ],
-      majorCrashes: [
-        {
-          description:
-            'A housing bubble bursts, leading to a 30% crash in real estate prices nationwide.',
-          percentage: 0.7,
-          change: -30,
-          sector: 'Real Estate',
+          description: 'Traditional energy companies pivot to renewables, creating market-wide momentum.',
+          sectors: [
+            { name: 'Stock 2', percentage: 1.12, change: 12 },
+            { name: 'Stock 1', percentage: 1.08, change: 8 },
+            { name: 'Bonds', percentage: 1.04, change: 4 },
+          ],
         },
       ],
     },
     {
-      assetClass: 'Bonds',
-      growthEvents: [
+      name: 'Digital Transformation',
+      events: [
         {
-          description:
-            'The government issues new bonds with a high yield, attracting conservative investors.',
-          percentage: 1.05,
-          change: 5,
-          sector: 'Bonds',
+          description: 'Cryptocurrency adoption accelerates as major retailers begin accepting digital payments.',
+          sectors: [
+            { name: 'Crypto', percentage: 1.25, change: 25 },
+            { name: 'Stock 1', percentage: 1.08, change: 8 },
+          ],
         },
         {
-          description:
-            'The central bank lowers interest rates, increasing the value of existing bonds.',
-          percentage: 1.03,
-          change: 3,
-          sector: 'Bonds',
-        },
-      ],
-      minorDrops: [
-        {
-          description:
-            'A credit rating agency downgrades the government\'s debt, causing a dip in bond prices.',
-          percentage: 0.96,
-          change: -4,
-          sector: 'Bonds',
+          description: 'Blockchain technology gains mainstream acceptance, boosting tech and crypto sectors.',
+          sectors: [
+            { name: 'Crypto', percentage: 1.20, change: 20 },
+            { name: 'Stock 1', percentage: 1.10, change: 10 },
+            { name: 'Stock 2', percentage: 1.05, change: 5 },
+          ],
         },
         {
-          description:
-            'A period of economic stability and low inflation makes bonds a less attractive investment.',
-          percentage: 0.98,
-          change: -2,
-          sector: 'Bonds',
-        },
-      ],
-      majorCrashes: [
-        {
-          description:
-            'A sovereign debt crisis in a major economy leads to a widespread loss of confidence in government bonds, causing a significant crash.',
-          percentage: 0.75,
-          change: -25,
-          sector: 'Bonds',
-        },
-      ],
-    },
-    {
-      assetClass: 'Crypto',
-      growthEvents: [
-        {
-          description:
-            'A major financial institution announces it will start accepting a popular cryptocurrency, leading to a price surge.',
-          percentage: 1.3,
-          change: 30,
-          sector: 'Crypto',
+          description: 'The digital economy expands rapidly, creating new investment opportunities across sectors.',
+          sectors: [
+            { name: 'Crypto', percentage: 1.15, change: 15 },
+            { name: 'Stock 1', percentage: 1.12, change: 12 },
+            { name: 'Real Estate', percentage: 1.05, change: 5 },
+          ],
         },
         {
-          description:
-            'A viral social media trend leads to a massive influx of new investors, driving up prices.',
-          percentage: 1.5,
-          change: 50,
-          sector: 'Crypto',
-        },
-      ],
-      minorDrops: [
-        {
-          description:
-            'A new regulation is announced to crack down on cryptocurrency exchanges, causing a market downturn.',
-          percentage: 0.85,
-          change: -15,
-          sector: 'Crypto',
-        },
-        {
-          description:
-            'News of a major hack on a cryptocurrency exchange spooks investors, causing a sell-off.',
-          percentage: 0.65,
-          change: -35,
-          sector: 'Crypto',
-        },
-      ],
-      majorCrashes: [
-        {
-          description:
-            'The collapse of a major stablecoin triggers a crypto market crash, with prices for most digital assets falling by over 60%.',
-          percentage: 0.4,
-          change: -60,
-          sector: 'Crypto',
+          description: 'Institutional investors enter the crypto market, bringing stability and growth.',
+          sectors: [
+            { name: 'Crypto', percentage: 1.18, change: 18 },
+            { name: 'Bonds', percentage: 1.02, change: 2 },
+          ],
         },
       ],
     },
   ]
-  return events
+
+  // Phase 1: Minor Drops (Moderate negative effects)
+  const minorDropChains = [
+    {
+      name: 'Regulatory Uncertainty',
+      events: [
+        {
+          description: 'New data privacy regulations create uncertainty in the tech sector.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.92, change: -8 },
+            { name: 'Crypto', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'The regulatory environment becomes more complex, affecting multiple industries.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.90, change: -10 },
+            { name: 'Stock 2', percentage: 0.93, change: -7 },
+            { name: 'Real Estate', percentage: 0.96, change: -4 },
+          ],
+        },
+        {
+          description: 'Compliance costs rise across sectors, putting pressure on profit margins.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.88, change: -12 },
+            { name: 'Stock 2', percentage: 0.90, change: -10 },
+            { name: 'Bonds', percentage: 0.97, change: -3 },
+          ],
+        },
+        {
+          description: 'Market volatility increases as investors wait for regulatory clarity.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.90, change: -10 },
+            { name: 'Stock 2', percentage: 0.92, change: -8 },
+            { name: 'Crypto', percentage: 0.88, change: -12 },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'Inflationary Pressures',
+      events: [
+        {
+          description: 'Rising inflation concerns lead to market jitters and increased volatility.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.94, change: -6 },
+            { name: 'Stock 2', percentage: 0.94, change: -6 },
+            { name: 'Bonds', percentage: 0.96, change: -4 },
+          ],
+        },
+        {
+          description: 'The central bank signals potential interest rate hikes, cooling investor sentiment.',
+          sectors: [
+            { name: 'Real Estate', percentage: 0.90, change: -10 },
+            { name: 'Bonds', percentage: 0.92, change: -8 },
+            { name: 'Stock 2', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'Higher borrowing costs slow down economic growth and reduce investment activity.',
+          sectors: [
+            { name: 'Real Estate', percentage: 0.88, change: -12 },
+            { name: 'Stock 1', percentage: 0.92, change: -8 },
+            { name: 'Stock 2', percentage: 0.92, change: -8 },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'Supply Chain Disruptions',
+      events: [
+        {
+          description: 'International trade tensions disrupt global supply chains.',
+          sectors: [
+            { name: 'Stock 2', percentage: 0.90, change: -10 },
+            { name: 'Stock 1', percentage: 0.93, change: -7 },
+          ],
+        },
+        {
+          description: 'Manufacturing delays spread across industries, affecting production and sales.',
+          sectors: [
+            { name: 'Stock 2', percentage: 0.88, change: -12 },
+            { name: 'Stock 1', percentage: 0.90, change: -10 },
+            { name: 'Real Estate', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'The disruptions lead to higher costs and reduced corporate earnings.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.90, change: -10 },
+            { name: 'Stock 2', percentage: 0.88, change: -12 },
+            { name: 'Bonds', percentage: 0.96, change: -4 },
+          ],
+        },
+        {
+          description: 'Market confidence wavers as supply chain issues persist longer than expected.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.92, change: -8 },
+            { name: 'Stock 2', percentage: 0.90, change: -10 },
+            { name: 'Crypto', percentage: 0.93, change: -7 },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'Market Correction',
+      events: [
+        {
+          description: 'Overvalued stocks begin to correct as investors take profits.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.92, change: -8 },
+            { name: 'Stock 2', percentage: 0.93, change: -7 },
+            { name: 'Crypto', percentage: 0.90, change: -10 },
+          ],
+        },
+        {
+          description: 'The correction spreads as fear of a broader market downturn grows.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.88, change: -12 },
+            { name: 'Stock 2', percentage: 0.90, change: -10 },
+            { name: 'Real Estate', percentage: 0.94, change: -6 },
+          ],
+        },
+        {
+          description: 'Investors seek safer assets, causing a flight to quality.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.90, change: -10 },
+            { name: 'Stock 2', percentage: 0.92, change: -8 },
+            { name: 'Crypto', percentage: 0.85, change: -15 },
+            { name: 'Bonds', percentage: 1.02, change: 2 },
+          ],
+        },
+      ],
+    },
+  ]
+
+  // Phase 2: Major Crashes (Severe negative effects)
+  const majorCrashChains = [
+    {
+      name: 'Global Financial Crisis',
+      events: [
+        {
+          description: 'A major bank failure triggers panic across financial markets worldwide.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.9, change: -10 },
+            { name: 'Stock 2', percentage: 0.9, change: -10 },
+            { name: 'Bonds', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'Credit markets freeze as banks stop lending, causing widespread economic damage.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.88, change: -12 },
+            { name: 'Stock 2', percentage: 0.88, change: -12 },
+            { name: 'Real Estate', percentage: 0.92, change: -8 },
+            { name: 'Bonds', percentage: 0.92, change: -8 },
+          ],
+        },
+        {
+          description: 'The crisis deepens as unemployment rises and consumer spending collapses.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.85, change: -15 },
+            { name: 'Stock 2', percentage: 0.85, change: -15 },
+            { name: 'Real Estate', percentage: 0.9, change: -10 },
+            { name: 'Crypto', percentage: 0.88, change: -12 },
+          ],
+        },
+        {
+          description: 'Governments struggle to contain the crisis as markets continue to plummet.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.82, change: -18 },
+            { name: 'Stock 2', percentage: 0.82, change: -18 },
+            { name: 'Real Estate', percentage: 0.88, change: -12 },
+            { name: 'Bonds', percentage: 0.9, change: -10 },
+            { name: 'Crypto', percentage: 0.85, change: -15 },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'Cyber Warfare & Infrastructure Collapse',
+      events: [
+        {
+          description: 'A coordinated cyberattack targets critical infrastructure, causing massive disruptions.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.88, change: -12 },
+            { name: 'Crypto', percentage: 0.82, change: -18 },
+          ],
+        },
+        {
+          description: 'The attacks spread to financial systems, causing trading halts and market chaos.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.85, change: -15 },
+            { name: 'Stock 2', percentage: 0.9, change: -10 },
+            { name: 'Crypto', percentage: 0.8, change: -20 },
+            { name: 'Bonds', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'Economic activity grinds to a halt as critical systems remain compromised.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.82, change: -18 },
+            { name: 'Stock 2', percentage: 0.88, change: -12 },
+            { name: 'Real Estate', percentage: 0.92, change: -8 },
+            { name: 'Crypto', percentage: 0.78, change: -22 },
+          ],
+        },
+        {
+          description: 'The full extent of the damage becomes clear as markets crash across all sectors.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.8, change: -20 },
+            { name: 'Stock 2', percentage: 0.85, change: -15 },
+            { name: 'Real Estate', percentage: 0.9, change: -10 },
+            { name: 'Bonds', percentage: 0.92, change: -8 },
+            { name: 'Crypto', percentage: 0.75, change: -25 },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'Pandemic & Economic Collapse',
+      events: [
+        {
+          description: 'A new pandemic emerges, forcing widespread lockdowns and economic shutdowns.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.92, change: -8 },
+            { name: 'Stock 2', percentage: 0.92, change: -8 },
+            { name: 'Real Estate', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'Businesses collapse as supply chains break down and consumer demand evaporates.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.88, change: -12 },
+            { name: 'Stock 2', percentage: 0.88, change: -12 },
+            { name: 'Real Estate', percentage: 0.9, change: -10 },
+            { name: 'Bonds', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'Unemployment reaches record levels as entire industries face extinction.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.82, change: -18 },
+            { name: 'Stock 2', percentage: 0.82, change: -18 },
+            { name: 'Real Estate', percentage: 0.88, change: -12 },
+            { name: 'Crypto', percentage: 0.9, change: -10 },
+          ],
+        },
+        {
+          description: 'The global economy enters a depression as recovery seems increasingly distant.',
+          sectors: [
+            { name: 'Stock 1', percentage: 0.8, change: -20 },
+            { name: 'Stock 2', percentage: 0.8, change: -20 },
+            { name: 'Real Estate', percentage: 0.85, change: -15 },
+            { name: 'Bonds', percentage: 0.92, change: -8 },
+            { name: 'Crypto', percentage: 0.88, change: -12 },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'Housing Bubble Burst & Real Estate Crash',
+      events: [
+        {
+          description: 'Signs of a housing bubble emerge as property prices become unsustainable.',
+          sectors: [
+            { name: 'Real Estate', percentage: 0.95, change: -5 },
+            { name: 'Stock 2', percentage: 0.98, change: -2 },
+          ],
+        },
+        {
+          description: 'The bubble begins to burst as mortgage defaults surge and property values plummet.',
+          sectors: [
+            { name: 'Real Estate', percentage: 0.88, change: -12 },
+            { name: 'Stock 2', percentage: 0.92, change: -8 },
+            { name: 'Bonds', percentage: 0.95, change: -5 },
+          ],
+        },
+        {
+          description: 'The real estate crash triggers a banking crisis as mortgage-backed securities collapse.',
+          sectors: [
+            { name: 'Real Estate', percentage: 0.82, change: -18 },
+            { name: 'Stock 1', percentage: 0.9, change: -10 },
+            { name: 'Stock 2', percentage: 0.9, change: -10 },
+            { name: 'Bonds', percentage: 0.9, change: -10 },
+          ],
+        },
+        {
+          description: 'The crisis spreads globally as real estate markets worldwide face collapse.',
+          sectors: [
+            { name: 'Real Estate', percentage: 0.8, change: -20 },
+            { name: 'Stock 1', percentage: 0.88, change: -12 },
+            { name: 'Stock 2', percentage: 0.88, change: -12 },
+            { name: 'Bonds', percentage: 0.88, change: -12 },
+            { name: 'Crypto', percentage: 0.92, change: -8 },
+          ],
+        },
+      ],
+    },
+  ]
+
+  const getNegativeEventChainForSector = (offendingSector) => {
+    const negativeChains = [...minorDropChains, ...majorCrashChains];
+
+    const chainsForSector = negativeChains.filter(chain =>
+      chain.events.some(event =>
+        event.sectors.some(sector => sector.name === offendingSector && sector.percentage < 1)
+      )
+    );
+
+    if (chainsForSector.length > 0) {
+      const randomIndex = Math.floor(Math.random() * chainsForSector.length);
+      return chainsForSector[randomIndex];
+    }
+
+    // Fallback: return a random negative chain if no specific one is found
+    const randomIndex = Math.floor(Math.random() * negativeChains.length);
+    return negativeChains[randomIndex];
+  };
+
+  return {
+    growthEventChains,
+    minorDropChains,
+    majorCrashChains,
+    getNegativeEventChainForSector,
+  };
 }
