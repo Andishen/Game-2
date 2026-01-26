@@ -17,6 +17,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 1.15, change: 15 },
             { name: 'Stock 2', percentage: 1.10, change: 10 },
             { name: 'Bonds', percentage: 1.03, change: 3 },
+            { name: 'Gold', percentage: 1.01, change: 1 },
           ],
         },
         {
@@ -24,6 +25,7 @@ export default function Events() {
           sectors: [
             { name: 'Stock 1', percentage: 1.18, change: 18 },
             { name: 'Crypto', percentage: 1.10, change: 10 },
+            { name: 'Gold', percentage: 1.0, change: 0 },
           ],
         },
       ],
@@ -37,6 +39,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 1.10, change: 10 },
             { name: 'Stock 2', percentage: 1.10, change: 10 },
             { name: 'Real Estate', percentage: 1.08, change: 8 },
+            { name: 'Gold', percentage: 0.99, change: -1 },
           ],
         },
         {
@@ -45,6 +48,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 1.12, change: 12 },
             { name: 'Stock 2', percentage: 1.12, change: 12 },
             { name: 'Bonds', percentage: 1.02, change: 2 },
+            { name: 'Gold', percentage: 1.0, change: 0 },
           ],
         },
         {
@@ -52,6 +56,7 @@ export default function Events() {
           sectors: [
             { name: 'Real Estate', percentage: 1.15, change: 15 },
             { name: 'Stock 2', percentage: 1.05, change: 5 },
+            { name: 'Gold', percentage: 1.01, change: 1 },
           ],
         },
         {
@@ -61,6 +66,7 @@ export default function Events() {
             { name: 'Stock 2', percentage: 1.08, change: 8 },
             { name: 'Real Estate', percentage: 1.05, change: 5 },
             { name: 'Bonds', percentage: 1.03, change: 3 },
+            { name: 'Gold', percentage: 0.99, change: -1 },
           ],
         },
       ],
@@ -139,6 +145,7 @@ export default function Events() {
           sectors: [
             { name: 'Stock 1', percentage: 0.92, change: -8 },
             { name: 'Crypto', percentage: 0.95, change: -5 },
+            { name: 'Gold', percentage: 1.02, change: 2 },
           ],
         },
         {
@@ -147,6 +154,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 0.90, change: -10 },
             { name: 'Stock 2', percentage: 0.93, change: -7 },
             { name: 'Real Estate', percentage: 0.96, change: -4 },
+            { name: 'Gold', percentage: 1.03, change: 3 },
           ],
         },
         {
@@ -155,6 +163,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 0.88, change: -12 },
             { name: 'Stock 2', percentage: 0.90, change: -10 },
             { name: 'Bonds', percentage: 0.97, change: -3 },
+            { name: 'Gold', percentage: 1.05, change: 5 },
           ],
         },
         {
@@ -163,6 +172,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 0.90, change: -10 },
             { name: 'Stock 2', percentage: 0.92, change: -8 },
             { name: 'Crypto', percentage: 0.88, change: -12 },
+            { name: 'Gold', percentage: 1.04, change: 4 },
           ],
         },
       ],
@@ -176,6 +186,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 0.94, change: -6 },
             { name: 'Stock 2', percentage: 0.94, change: -6 },
             { name: 'Bonds', percentage: 0.96, change: -4 },
+            { name: 'Gold', percentage: 1.06, change: 6 },
           ],
         },
         {
@@ -184,6 +195,7 @@ export default function Events() {
             { name: 'Real Estate', percentage: 0.90, change: -10 },
             { name: 'Bonds', percentage: 0.92, change: -8 },
             { name: 'Stock 2', percentage: 0.95, change: -5 },
+            { name: 'Gold', percentage: 1.08, change: 8 },
           ],
         },
         {
@@ -192,6 +204,7 @@ export default function Events() {
             { name: 'Real Estate', percentage: 0.88, change: -12 },
             { name: 'Stock 1', percentage: 0.92, change: -8 },
             { name: 'Stock 2', percentage: 0.92, change: -8 },
+            { name: 'Gold', percentage: 1.1, change: 10 },
           ],
         },
       ],
@@ -275,6 +288,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 0.9, change: -10 },
             { name: 'Stock 2', percentage: 0.9, change: -10 },
             { name: 'Bonds', percentage: 0.95, change: -5 },
+            { name: 'Gold', percentage: 1.1, change: 10 },
           ],
         },
         {
@@ -284,6 +298,7 @@ export default function Events() {
             { name: 'Stock 2', percentage: 0.88, change: -12 },
             { name: 'Real Estate', percentage: 0.92, change: -8 },
             { name: 'Bonds', percentage: 0.92, change: -8 },
+            { name: 'Gold', percentage: 1.12, change: 12 },
           ],
         },
         {
@@ -293,6 +308,7 @@ export default function Events() {
             { name: 'Stock 2', percentage: 0.85, change: -15 },
             { name: 'Real Estate', percentage: 0.9, change: -10 },
             { name: 'Crypto', percentage: 0.88, change: -12 },
+            { name: 'Gold', percentage: 1.15, change: 15 },
           ],
         },
         {
@@ -303,6 +319,7 @@ export default function Events() {
             { name: 'Real Estate', percentage: 0.88, change: -12 },
             { name: 'Bonds', percentage: 0.9, change: -10 },
             { name: 'Crypto', percentage: 0.85, change: -15 },
+            { name: 'Gold', percentage: 1.18, change: 18 },
           ],
         },
       ],
@@ -315,6 +332,7 @@ export default function Events() {
           sectors: [
             { name: 'Stock 1', percentage: 0.88, change: -12 },
             { name: 'Crypto', percentage: 0.82, change: -18 },
+            { name: 'Gold', percentage: 1.1, change: 10 },
           ],
         },
         {
@@ -324,6 +342,7 @@ export default function Events() {
             { name: 'Stock 2', percentage: 0.9, change: -10 },
             { name: 'Crypto', percentage: 0.8, change: -20 },
             { name: 'Bonds', percentage: 0.95, change: -5 },
+            { name: 'Gold', percentage: 1.15, change: 15 },
           ],
         },
         {
@@ -333,6 +352,7 @@ export default function Events() {
             { name: 'Stock 2', percentage: 0.88, change: -12 },
             { name: 'Real Estate', percentage: 0.92, change: -8 },
             { name: 'Crypto', percentage: 0.78, change: -22 },
+            { name: 'Gold', percentage: 1.2, change: 20 },
           ],
         },
         {
@@ -343,6 +363,7 @@ export default function Events() {
             { name: 'Real Estate', percentage: 0.9, change: -10 },
             { name: 'Bonds', percentage: 0.92, change: -8 },
             { name: 'Crypto', percentage: 0.75, change: -25 },
+            { name: 'Gold', percentage: 1.25, change: 25 },
           ],
         },
       ],
@@ -356,6 +377,7 @@ export default function Events() {
             { name: 'Stock 1', percentage: 0.92, change: -8 },
             { name: 'Stock 2', percentage: 0.92, change: -8 },
             { name: 'Real Estate', percentage: 0.95, change: -5 },
+            { name: 'Gold', percentage: 1.05, change: 5 },
           ],
         },
         {
@@ -365,6 +387,7 @@ export default function Events() {
             { name: 'Stock 2', percentage: 0.88, change: -12 },
             { name: 'Real Estate', percentage: 0.9, change: -10 },
             { name: 'Bonds', percentage: 0.95, change: -5 },
+            { name: 'Gold', percentage: 1.1, change: 10 },
           ],
         },
         {
@@ -374,6 +397,7 @@ export default function Events() {
             { name: 'Stock 2', percentage: 0.82, change: -18 },
             { name: 'Real Estate', percentage: 0.88, change: -12 },
             { name: 'Crypto', percentage: 0.9, change: -10 },
+            { name: 'Gold', percentage: 1.15, change: 15 },
           ],
         },
         {
@@ -384,6 +408,7 @@ export default function Events() {
             { name: 'Real Estate', percentage: 0.85, change: -15 },
             { name: 'Bonds', percentage: 0.92, change: -8 },
             { name: 'Crypto', percentage: 0.88, change: -12 },
+            { name: 'Gold', percentage: 1.2, change: 20 },
           ],
         },
       ],

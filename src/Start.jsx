@@ -11,6 +11,7 @@ function Start() {
   const [Realestate, setRealestate] = useState(0)
   const [Bondsval, setBondsval] = useState(0)
   const [Cryptoval, setCryptoval] = useState(0)
+  const [Goldval, setGoldval] = useState(0)
 
   const assetsByName = useMemo(
     () => ({
@@ -19,15 +20,16 @@ function Start() {
       'Real Estate': { value: Realestate, setter: setRealestate },
       Bonds: { value: Bondsval, setter: setBondsval },
       Crypto: { value: Cryptoval, setter: setCryptoval },
+      Gold: { value: Goldval, setter: setGoldval },
     }),
-    [Stock1val, Stock2val, Realestate, Bondsval, Cryptoval],
+    [Stock1val, Stock2val, Realestate, Bondsval, Cryptoval, Goldval],
   )
 
   useEffect(() => {
     setTotalVal(
-      initialVal + Stock1val + Stock2val + Realestate + Bondsval + Cryptoval,
+      initialVal + Stock1val + Stock2val + Realestate + Bondsval + Cryptoval + Goldval,
     )
-  }, [initialVal, Stock1val, Stock2val, Realestate, Bondsval, Cryptoval])
+  }, [initialVal, Stock1val, Stock2val, Realestate, Bondsval, Cryptoval, Goldval])
 
   const handleIncrease = (assetName) => {
     const asset = assetsByName[assetName]
@@ -53,6 +55,7 @@ function Start() {
         Realestate={Realestate}
         Bondsval={Bondsval}
         Cryptoval={Cryptoval}
+        Goldval={Goldval}
         assetStateMap={assetsByName}
         setInitialVal={setinitialVal}
       />

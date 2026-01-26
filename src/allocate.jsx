@@ -9,6 +9,7 @@ function Allocate({
   Realestate,
   Bondsval,
   Cryptoval,
+  Goldval,
   assetStateMap,
   onDone,
   setInitialVal,
@@ -19,6 +20,7 @@ function Allocate({
   const [localRealestate, setLocalRealestate] = useState(Realestate)
   const [localBondsval, setLocalBondsval] = useState(Bondsval)
   const [localCryptoval, setLocalCryptoval] = useState(Cryptoval)
+  const [localGoldval, setLocalGoldval] = useState(Goldval)
 
   const localAssetsByName = useMemo(
     () => ({
@@ -27,6 +29,7 @@ function Allocate({
       'Real Estate': { value: localRealestate, setter: setLocalRealestate },
       Bonds: { value: localBondsval, setter: setLocalBondsval },
       Crypto: { value: localCryptoval, setter: setLocalCryptoval },
+      Gold: { value: localGoldval, setter: setLocalGoldval },
     }),
     [
       localStock1val,
@@ -34,6 +37,7 @@ function Allocate({
       localRealestate,
       localBondsval,
       localCryptoval,
+      localGoldval,
     ],
   )
 
@@ -57,6 +61,7 @@ function Allocate({
     assetStateMap['Real Estate'].setter(localRealestate)
     assetStateMap['Bonds'].setter(localBondsval)
     assetStateMap['Crypto'].setter(localCryptoval)
+    assetStateMap['Gold'].setter(localGoldval)
     setInitialVal(currentInitialVal)
 
     onDone()
