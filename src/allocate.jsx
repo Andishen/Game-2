@@ -1,70 +1,68 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo, useState } from 'react'
 import './Start.css'
+import AllocationBars from './AllocationBars.jsx'
 
 function Allocate({
   totalVal,
   initialVal,
-  Stock1val,
-  Stock2val,
-  Realestate,
-  Bondsval,
-  Cryptoval,
+  Techval,
+  ConsumerVal,
   Goldval,
+  Energyval,
+  Speculativeval,
   assetStateMap,
   onDone,
   setInitialVal,
 }) {
-  const [currentInitialVal, setCurrentInitialVal] = useState(initialVal)
-  const [localStock1val, setLocalStock1val] = useState(Stock1val)
-  const [localStock2val, setLocalStock2val] = useState(Stock2val)
-  const [localRealestate, setLocalRealestate] = useState(Realestate)
-  const [localBondsval, setLocalBondsval] = useState(Bondsval)
-  const [localCryptoval, setLocalCryptoval] = useState(Cryptoval)
+  const [localTechval, setLocalTechval] = useState(Techval)
+  const [localConsumerVal, setLocalConsumerVal] = useState(ConsumerVal)
   const [localGoldval, setLocalGoldval] = useState(Goldval)
+  const [localEnergyval, setLocalEnergyval] = useState(Energyval)
+  const [localSpeculativeval, setLocalSpeculativeval] = useState(Speculativeval)
 
   const localAssetsByName = useMemo(
     () => ({
-      'Stock 1': { value: localStock1val, setter: setLocalStock1val },
-      'Stock 2': { value: localStock2val, setter: setLocalStock2val },
-      'Real Estate': { value: localRealestate, setter: setLocalRealestate },
-      Bonds: { value: localBondsval, setter: setLocalBondsval },
-      Crypto: { value: localCryptoval, setter: setLocalCryptoval },
+      Tech: { value: localTechval, setter: setLocalTechval },
+      Consumer: { value: localConsumerVal, setter: setLocalConsumerVal },
       Gold: { value: localGoldval, setter: setLocalGoldval },
+      Energy: { value: localEnergyval, setter: setLocalEnergyval },
+      Speculative: { value: localSpeculativeval, setter: setLocalSpeculativeval },
     }),
     [
-      localStock1val,
-      localStock2val,
-      localRealestate,
-      localBondsval,
-      localCryptoval,
+      localTechval,
+      localConsumerVal,
       localGoldval,
+      localEnergyval,
+      localSpeculativeval,
     ],
   )
 
-  const handleIncrease = (assetName) => {
-    const asset = localAssetsByName[assetName]
-    if (!asset || currentInitialVal < 5000) return
-    asset.setter((prev) => prev + 5000)
-    setCurrentInitialVal((prev) => Math.max(0, prev - 5000))
-  }
+  const totalAllocated = Object.values(localAssetsByName).reduce(
+    (sum, asset) => sum + (asset?.value ?? 0),
+    0
+  )
+  const currentInitialVal = Math.max(0, totalVal - totalAllocated)
 
-  const handleDecrease = (assetName) => {
-    const asset = localAssetsByName[assetName]
-    if (!asset || asset.value < 5000) return
-    asset.setter((prev) => Math.max(0, prev - 5000))
-    setCurrentInitialVal((prev) => prev + 5000)
+  const handleAssetValueChange = (assetName, newValue) => {
+    localAssetsByName[assetName]?.setter(newValue)
   }
 
   const handleDone = () => {
-    assetStateMap['Stock 1'].setter(localStock1val)
-    assetStateMap['Stock 2'].setter(localStock2val)
-    assetStateMap['Real Estate'].setter(localRealestate)
-    assetStateMap['Bonds'].setter(localBondsval)
-    assetStateMap['Crypto'].setter(localCryptoval)
-    assetStateMap['Gold'].setter(localGoldval)
+    assetStateMap.Tech.setter(localTechval)
+    assetStateMap.Consumer.setter(localConsumerVal)
+    assetStateMap.Gold.setter(localGoldval)
+    assetStateMap.Energy.setter(localEnergyval)
+    assetStateMap.Speculative.setter(localSpeculativeval)
     setInitialVal(currentInitialVal)
 
-    onDone()
+    onDone({
+      Tech: localTechval,
+      Consumer: localConsumerVal,
+      Gold: localGoldval,
+      Energy: localEnergyval,
+      Speculative: localSpeculativeval,
+      cash: currentInitialVal,
+    })
   }
 
   return (
@@ -73,15 +71,13 @@ function Allocate({
         <h1>Re-allocate Assets</h1>
         <h2>Money left: ${currentInitialVal}</h2>
         <h2>Total Value: ${totalVal}</h2>
+
         <div id='container'>
-          {Object.entries(localAssetsByName).map(([assetName, asset]) => (
-            <div key={assetName}>
-              <h2>${asset.value}</h2>
-              <h3>{assetName}</h3>
-              <button onClick={() => handleIncrease(assetName)}>▲</button>
-              <button onClick={() => handleDecrease(assetName)}>▼</button>
-            </div>
-          ))}
+          <AllocationBars
+            assetsByName={localAssetsByName}
+            totalBudget={totalVal}
+            onAssetValueChange={handleAssetValueChange}
+          />
         </div>
       </div>
       <div>

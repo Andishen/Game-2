@@ -1,82 +1,103 @@
 import React from 'react'
-import './Start.css'
+import { useState, useEffect, useRef } from 'react'
 import Events from './Events.jsx'
-import { useState } from 'react'
 import Allocate from './allocate.jsx'
-import { calculateStabilityScore, findOffendingSector } from './utils/calculateStabilityScore.js'
+import { ASSET_DESCRIPTIONS } from './constants/assetDescriptions.js'
+
+const GOAL_AMOUNT = 70000
+const FAIL_LOSS_PERCENT = 0.25
+const ANIMATION_DURATION_MS = 1100
+const YEAR_TICK_MS = 320
+const ASSET_NAMES = ['Tech', 'Consumer', 'Gold', 'Energy', 'Speculative']
+const EVENT_IMAGES_IN_ORDER = [
+  new URL('../Images/1.jpg', import.meta.url).href,
+  new URL('../Images/2.avif', import.meta.url).href,
+  new URL('../Images/3.jpg', import.meta.url).href,
+  new URL('../Images/4.webp', import.meta.url).href,
+  new URL('../Images/5.webp', import.meta.url).href,
+  new URL('../Images/6.webp', import.meta.url).href,
+  new URL('../Images/7.jpg', import.meta.url).href,
+  new URL('../Images/8.jpg', import.meta.url).href,
+  new URL('../Images/9.png', import.meta.url).href,
+  new URL('../Images/10.jpg', import.meta.url).href,
+]
+
+function AnimatedValue({ start, end, duration, onComplete }) {
+  const [displayValue, setDisplayValue] = useState(start)
+  const startTimeRef = useRef(null)
+
+  useEffect(() => {
+    startTimeRef.current = performance.now()
+    setDisplayValue(start)
+  }, [start, end])
+
+  useEffect(() => {
+    const animate = (timestamp) => {
+      if (startTimeRef.current === null) startTimeRef.current = timestamp
+      const elapsed = timestamp - startTimeRef.current
+      const progress = Math.min(elapsed / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 2)
+      const current = Math.round(start + (end - start) * eased)
+      setDisplayValue(current)
+      if (progress < 1) {
+        requestAnimationFrame(animate)
+      } else if (typeof onComplete === 'function') {
+        onComplete()
+      }
+    }
+    const id = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(id)
+  }, [start, end, duration, onComplete])
+
+  return <span>{displayValue.toLocaleString()}</span>
+}
 
 function Game({
   totalVal,
   initialVal,
-  Stock1val,
-  Stock2val,
-  Realestate,
-  Bondsval,
-  Cryptoval,
+  Techval,
+  ConsumerVal,
   Goldval,
+  Energyval,
+  Speculativeval,
   assetStateMap,
   setInitialVal,
 }) {
-  const [currentPhase, setCurrentPhase] = useState(0)
-  const [eventsInPhase, setEventsInPhase] = useState(0)
-  const [isPhaseTransition, setIsPhaseTransition] = useState(false)
-  const [isGameEnd, setIsGameEnd] = useState(false)
-  const [isAllocating, setIsAllocating] = useState(false)
-  const eventsPerPhase = 10
-  const [stabilityScore, setStabilityScore] = useState(0)
-  const [currentChain, setCurrentChain] = useState(null)
-  const [currentEventIndex, setCurrentEventIndex] = useState(0)
   const eventData = Events()
+  const chronologicalChains = eventData.chronologicalEventChains
 
-  const [lastEventId, setLastEventId] = useState(null)
+  const [chronologicalIndex, setChronologicalIndex] = useState(0)
+  const [isGameEnd, setIsGameEnd] = useState(false)
+  const [isFired, setIsFired] = useState(false)
+  const [isAllocating, setIsAllocating] = useState(false)
+  const [eventAnimating, setEventAnimating] = useState(null)
+  const [awaitingAllocateClick, setAwaitingAllocateClick] = useState(false)
+  const [displayedEventResult, setDisplayedEventResult] = useState(null)
+  const [yearTransition, setYearTransition] = useState(null)
+  const [hoveredAssetName, setHoveredAssetName] = useState(null)
+  const [currentChain, setCurrentChain] = useState(() => chronologicalChains[0])
+  const [currentEventIndex, setCurrentEventIndex] = useState(0)
+  const hasStartedFirstEventRef = useRef(false)
 
-  const getEventChains = (phase) => {
-    if (phase === 0) return eventData.growthEventChains
-    if (phase === 1) return eventData.minorDropChains
-    return eventData.majorCrashChains
-  }
-
-  const selectNewChain = (phase, lastPlayedEventId = null) => {
-    const allChains = getEventChains(phase)
-    let availableChains = allChains
-
-    if (lastPlayedEventId !== null) {
-      availableChains = allChains.filter(chain => chain.events[0].id !== lastPlayedEventId)
-    }
-
-    // If all chains were filtered out (e.g., only one chain exists and it was the last played),
-    // then we have to allow playing it again, otherwise the game would get stuck.
-    if (availableChains.length === 0) {
-      availableChains = allChains
-    }
-    
-    const randomIndex = Math.floor(Math.random() * availableChains.length)
-    const selectedChain = availableChains[randomIndex]
-    setCurrentChain(selectedChain)
-    setCurrentEventIndex(0)
+  const getEventFromChain = (chain) => {
+    if (!chain?.events?.[0]) return null
     return {
-      ...selectedChain.events[0],
-      chainName: selectedChain.name,
+      ...chain.events[0],
+      chainName: chain.name,
       eventIndex: 0,
-      totalEvents: selectedChain.events.length,
+      totalEvents: chain.events.length,
     }
   }
 
-  const getNextEvent = () => {
-    if (!currentChain) return selectNewChain(currentPhase, lastEventId)
-    
-    const nextIndex = currentEventIndex + 1
-    if (nextIndex < currentChain.events.length) {
-      setCurrentEventIndex(nextIndex)
-      return {
-        ...currentChain.events[nextIndex],
-        chainName: currentChain.name,
-        eventIndex: nextIndex,
-        totalEvents: currentChain.events.length,
-      }
-    } else {
-      return selectNewChain(currentPhase)
-    }
+  const [Currentevent, setCurrentevent] = useState(() => getEventFromChain(chronologicalChains[0]))
+  const effectiveCurrentEvent = Currentevent ?? getEventFromChain(chronologicalChains[chronologicalIndex])
+
+  const getEventAtChronologicalIndex = (index) => {
+    if (index < 0 || index >= chronologicalChains.length) return null
+    const chain = chronologicalChains[index]
+    setCurrentChain(chain)
+    setCurrentEventIndex(0)
+    return getEventFromChain(chain)
   }
 
   const isLastEventInChain = () => {
@@ -84,190 +105,490 @@ function Game({
     return Currentevent.eventIndex === currentChain.events.length - 1
   }
 
-  const sectordecrease = () => {
-    if (!Currentevent.sectors) return
-    
-    Currentevent.sectors.forEach(({ name, percentage }) => {
-      const asset = assetStateMap?.[name]
-      if (asset && asset.setter) {
-        asset.setter((prev) => Math.max(0, Math.floor(prev * percentage)))
+  const getDateYears = (dateText) => {
+    const yearMatches = String(dateText ?? '').match(/\d{4}/g)
+    if (!yearMatches || yearMatches.length === 0) return null
+    const years = yearMatches.map(Number).filter(Number.isFinite)
+    if (years.length === 0) return null
+    return { start: years[0], end: years[years.length - 1] }
+  }
+
+  const getCurrentAssetValues = () => ({
+    Tech: assetStateMap?.Tech?.value ?? Techval ?? 0,
+    Consumer: assetStateMap?.Consumer?.value ?? ConsumerVal ?? 0,
+    Gold: assetStateMap?.Gold?.value ?? Goldval ?? 0,
+    Energy: assetStateMap?.Energy?.value ?? Energyval ?? 0,
+    Speculative: assetStateMap?.Speculative?.value ?? Speculativeval ?? 0,
+  })
+
+  const getCashFromAssetValues = (assetValues) => {
+    const allocated = Object.values(assetValues).reduce((sum, value) => sum + (value ?? 0), 0)
+    return Math.max(0, (totalVal ?? 0) - allocated)
+  }
+
+  const queueEventAnimation = (eventData, beforeValues, cash) => {
+    if (!eventData?.sectors) return
+
+    const afterValues = {}
+    const changes = {}
+
+    eventData.sectors.forEach(({ name, percentage }) => {
+      const before = beforeValues[name] ?? 0
+      const after = Math.max(0, Math.floor(before * percentage))
+      afterValues[name] = after
+      const amount = after - before
+      const percent = before > 0 ? Math.round((amount / before) * 100) : 0
+      changes[name] = { amount, percent }
+    })
+
+    ASSET_NAMES.forEach((name) => {
+      if (!(name in afterValues)) {
+        afterValues[name] = beforeValues[name] ?? 0
+        changes[name] = { amount: 0, percent: 0 }
       }
+    })
+
+    const totalBefore = cash + Object.values(beforeValues).reduce((sum, v) => sum + (v ?? 0), 0)
+    const newTotal = cash + Object.values(afterValues).reduce((sum, v) => sum + (v ?? 0), 0)
+
+    setEventAnimating({
+      eventData,
+      beforeValues,
+      afterValues,
+      changes,
+      totalBefore,
+      newTotal,
     })
   }
 
-  const [Currentevent, setCurrentevent] = useState(() => selectNewChain(0))
+  const applyEventAndContinue = () => {
+    if (!eventAnimating) return
+    const { totalBefore, newTotal, changes } = eventAnimating
+    const totalChange = newTotal - totalBefore
+    const totalPercent = totalBefore > 0 ? Math.round((totalChange / totalBefore) * 100) : 0
+    const eventToApply = eventAnimating.eventData ?? effectiveCurrentEvent
+
+    if (!eventToApply?.sectors) {
+      setEventAnimating(null)
+      return
+    }
+
+    eventToApply.sectors.forEach(({ name, percentage }) => {
+      const asset = assetStateMap?.[name]
+      if (asset?.setter) {
+        asset.setter((prev) => Math.max(0, Math.floor(prev * percentage)))
+      }
+    })
+
+    setDisplayedEventResult({ changes, totalChange, totalPercent })
+    setEventAnimating(null)
+    setAwaitingAllocateClick(true)
+
+    if (totalBefore > 0 && (totalBefore - newTotal) / totalBefore > FAIL_LOSS_PERCENT) {
+      setIsFired(true)
+      setAwaitingAllocateClick(false)
+      setDisplayedEventResult(null)
+      return
+    }
+  }
+
+  useEffect(() => {
+    if (!eventAnimating) return
+    const t = setTimeout(applyEventAndContinue, ANIMATION_DURATION_MS)
+    return () => clearTimeout(t)
+  }, [eventAnimating])
+
+  useEffect(() => {
+    if (hasStartedFirstEventRef.current) return
+    if (chronologicalIndex !== 0) return
+    if (isAllocating) return
+    const firstEvent = effectiveCurrentEvent
+    if (!firstEvent?.sectors) return
+
+    hasStartedFirstEventRef.current = true
+    if (!Currentevent) setCurrentevent(firstEvent)
+    const beforeValues = getCurrentAssetValues()
+    const cash = getCashFromAssetValues(beforeValues)
+    queueEventAnimation(firstEvent, beforeValues, cash)
+  }, [chronologicalIndex, isAllocating, effectiveCurrentEvent, Currentevent, totalVal, chronologicalChains])
+
+  useEffect(() => {
+    if (!yearTransition) return
+    if (yearTransition.current >= yearTransition.to) return
+
+    const tick = setTimeout(() => {
+      setYearTransition((prev) => {
+        if (!prev) return prev
+        return { ...prev, current: Math.min(prev.current + 1, prev.to) }
+      })
+    }, YEAR_TICK_MS)
+
+    return () => clearTimeout(tick)
+  }, [yearTransition])
+
+  useEffect(() => {
+    if (!yearTransition) return
+    const watchdog = setTimeout(() => {
+      setYearTransition((prev) => {
+        if (!prev) return prev
+        if (prev.current >= prev.to) return prev
+        return { ...prev, current: prev.to }
+      })
+    }, 3000)
+
+    return () => clearTimeout(watchdog)
+  }, [yearTransition])
+
+  useEffect(() => {
+    if (!yearTransition) return
+    if (yearTransition.current < yearTransition.to) return
+
+    const { nextEvent, beforeValues, cash } = yearTransition
+    setYearTransition(null)
+    queueEventAnimation(nextEvent, beforeValues, cash)
+  }, [yearTransition])
 
   const assetEntries = assetStateMap
     ? Object.entries(assetStateMap)
     : [
-        ['Stock 1', { value: Stock1val }],
-        ['Stock 2', { value: Stock2val }],
-        ['Real Estate', { value: Realestate }],
-        ['Bonds', { value: Bondsval }],
-        ['Crypto', { value: Cryptoval }],
+        ['Tech', { value: Techval }],
+        ['Consumer', { value: ConsumerVal }],
         ['Gold', { value: Goldval }],
+        ['Energy', { value: Energyval }],
+        ['Speculative', { value: Speculativeval }],
       ]
 
-  const allsectors = () => {
-    return Currentevent?.sectors && Currentevent.sectors.length > 1
-  }
-
-  const getSectorChangesText = () => {
-    if (!Currentevent?.sectors) return ''
-    return Currentevent.sectors.map(s => `${s.name}: ${s.change > 0 ? '+' : ''}${s.change}%`).join(', ')
-  }
-
-  const handleAllocationContinue = () => {
-    setIsAllocating(false)
-
-    const assetValues = {
-      'Stock 1': Stock1val,
-      'Stock 2': Stock2val,
-      'Real Estate': Realestate,
-      'Bonds': Bondsval,
-      'Crypto': Cryptoval,
-      'Gold': Goldval,
-    };
-    const cashValue = initialVal;
-    const totalPortfolioValue = totalVal;
-
-    const newScore = calculateStabilityScore(
-      assetValues,
-      cashValue,
-      totalPortfolioValue,
-      currentPhase
-    );
-    setStabilityScore(newScore);
-
-    const offendingSector = findOffendingSector(assetValues);
-
-    if (offendingSector && currentPhase > 0) {
-      const punishmentChain = eventData.getNegativeEventChainForSector(offendingSector);
-      setCurrentChain(punishmentChain);
-      setCurrentEventIndex(0);
-      const newPunishmentEvent = {
-        ...punishmentChain.events[0],
-        chainName: punishmentChain.name,
-        eventIndex: 0,
-        totalEvents: punishmentChain.events.length,
-      };
-      setCurrentevent(newPunishmentEvent);
-      setLastEventId(newPunishmentEvent.id);
-    } else {
-      // Proceed as normal
-      const newEventsInPhase = eventsInPhase + 1;
-      if (newEventsInPhase >= eventsPerPhase) {
-        if (currentPhase < 2) {
-          setIsPhaseTransition(true);
-          setEventsInPhase(newEventsInPhase);
-        } else {
-          // End of last phase
-          setIsGameEnd(true);
-        }
-      } else {
-        setEventsInPhase(newEventsInPhase);
-        const nextEv = getNextEvent();
-        setCurrentevent(nextEv);
-        setLastEventId(nextEv.id);
-      }
-    }
-  }
-
   const handleregen = () => {
-    if (Currentevent?.sectors) {
-      Currentevent.sectors.forEach(({ name, percentage }) => {
-        const asset = assetStateMap?.[name]
-        if (asset && asset.setter) {
-          asset.setter((prev) => Math.max(0, Math.floor(prev * percentage)))
+    if (!effectiveCurrentEvent?.sectors) return
+    const beforeValues = getCurrentAssetValues()
+    const cash = getCashFromAssetValues(beforeValues)
+    queueEventAnimation(effectiveCurrentEvent, beforeValues, cash)
+  }
+
+  const handleAllocationContinue = (allocatedValues) => {
+    setIsAllocating(false)
+    setAwaitingAllocateClick(false)
+    setDisplayedEventResult(null)
+
+    const nextEv = getEventAtChronologicalIndex(chronologicalIndex) ?? getEventFromChain(chronologicalChains[chronologicalIndex])
+    if (!nextEv) {
+      setIsGameEnd(true)
+      return
+    }
+    setCurrentevent(nextEv)
+
+    const beforeValues = allocatedValues
+      ? {
+          Tech: allocatedValues.Tech ?? 0,
+          Consumer: allocatedValues.Consumer ?? 0,
+          Gold: allocatedValues.Gold ?? 0,
+          Energy: allocatedValues.Energy ?? 0,
+          Speculative: allocatedValues.Speculative ?? 0,
         }
+      : { Tech: Techval, Consumer: ConsumerVal, Gold: Goldval, Energy: Energyval, Speculative: Speculativeval }
+
+    const cash = allocatedValues?.cash ?? initialVal
+    const previousEvent = chronologicalChains[Math.max(0, chronologicalIndex - 1)]?.events?.[0]
+    const previousYears = getDateYears(previousEvent?.date)
+    const nextYears = getDateYears(nextEv?.date)
+
+    if (
+      previousYears &&
+      nextYears &&
+      Number.isFinite(previousYears.end) &&
+      Number.isFinite(nextYears.start) &&
+      nextYears.start > previousYears.end
+    ) {
+      setYearTransition({
+        current: previousYears.end,
+        to: nextYears.start,
+        nextEvent: nextEv,
+        beforeValues,
+        cash,
       })
+      return
     }
 
-    if (isLastEventInChain()) {
-      setIsAllocating(true)
+    queueEventAnimation(nextEv, beforeValues, cash)
+  }
+
+  const handleEventNext = () => {
+    if (awaitingAllocateClick) {
+      setAwaitingAllocateClick(false)
+      setDisplayedEventResult(null)
+      const nextIndex = chronologicalIndex + 1
+      setChronologicalIndex(nextIndex)
+      if (nextIndex >= chronologicalChains.length) {
+        setIsGameEnd(true)
+      } else {
+        setIsAllocating(true)
+      }
     } else {
-      const newEventsInPhase = eventsInPhase + 1
-      setEventsInPhase(newEventsInPhase)
-      const nextEv = getNextEvent()
-      setCurrentevent(nextEv)
-      setLastEventId(nextEv.id)
+      handleregen()
     }
   }
 
-  const handlePhaseTransition = () => {
-    const nextPhase = currentPhase + 1
-    setCurrentPhase(nextPhase)
-    setEventsInPhase(0)
-    setIsPhaseTransition(false)
-    setCurrentChain(null)
-    setCurrentEventIndex(0)
-    const newChainEvent = selectNewChain(nextPhase);
-    setCurrentevent(newChainEvent);
-    setLastEventId(newChainEvent.id);
-  }
+  const goalBanner = (
+    <div style={{ padding: '10px 16px', marginBottom: 16, background: '#1a3a1a', color: '#c8e6c9', fontWeight: 'bold', textAlign: 'center', border: '1px solid #2f6b2f', borderRadius: 10 }}>
+      <div>You must end with at least ${GOAL_AMOUNT.toLocaleString()}.</div>
+      <div>If you lose more than 25% of your portfolio, You're fired.</div>
+    </div>
+  )
 
-  const getPhaseMessage = () => {
-    const phaseMessages = [
-      'phase 1 complete',
-      'phase 2 complete',
-      'phase 3 complete',
-    ]
-    return phaseMessages[currentPhase] || 'Phase Complete!'
+  if (isFired) {
+    return (
+      <div>
+        {goalBanner}
+        <h1 style={{ textAlign: 'center', color: '#c62828', marginTop: 48 }}>You're Fired!</h1>
+        <p style={{ textAlign: 'center' }}>You lost more than 25% of your portfolio in one turn.</p>
+      </div>
+    )
   }
 
   if (isGameEnd) {
+    const metGoal = totalVal >= GOAL_AMOUNT
     return (
-      <div className='game-screen'>
+      <div>
+        {goalBanner}
         <h1>Game Over</h1>
-        <h2>Final Portfolio Value: ${totalVal}</h2>
+        <h2>Final Portfolio Value: ${totalVal.toLocaleString()}</h2>
+        {metGoal ? (
+          <p style={{ color: '#2e7d32', fontWeight: 'bold' }}>You met your goal of ${GOAL_AMOUNT.toLocaleString()}!</p>
+        ) : (
+          <p style={{ color: '#c62828', fontWeight: 'bold' }}>You needed at least ${GOAL_AMOUNT.toLocaleString()}. You fell short.</p>
+        )}
       </div>
-    );
+    )
   }
 
   if (isAllocating) {
     return (
-      <Allocate
-        totalVal={totalVal}
-        initialVal={initialVal}
-        Stock1val={Stock1val}
-        Stock2val={Stock2val}
-        Realestate={Realestate}
-        Bondsval={Bondsval}
-        Cryptoval={Cryptoval}
-        Goldval={Goldval}
-        assetStateMap={assetStateMap}
-        setInitialVal={setInitialVal}
-        onDone={handleAllocationContinue}
-      />
+      <>
+        {goalBanner}
+        <Allocate
+          totalVal={totalVal}
+          initialVal={initialVal}
+          Techval={Techval}
+          ConsumerVal={ConsumerVal}
+          Goldval={Goldval}
+          Energyval={Energyval}
+          Speculativeval={Speculativeval}
+          assetStateMap={assetStateMap}
+          setInitialVal={setInitialVal}
+          onDone={handleAllocationContinue}
+        />
+      </>
     )
   }
 
-  if (isPhaseTransition) {
+  if (!effectiveCurrentEvent) {
     return (
-      <div className='game-screen'>
-        <h1>{getPhaseMessage()}</h1>
-        <button onClick={handlePhaseTransition}>Continue to Next Phase</button>
+      <div>
+        {goalBanner}
+        <h1 style={{ textAlign: 'center' }}>Loading event...</h1>
+      </div>
+    )
+  }
+
+  const isAnimating = eventAnimating != null
+  const isTransitioningYears = yearTransition != null
+  const eventImageSrc = EVENT_IMAGES_IN_ORDER[chronologicalIndex] ?? null
+  const totalBefore = eventAnimating?.totalBefore ?? totalVal
+  const totalAfter = eventAnimating?.newTotal ?? totalVal
+  const totalChange = displayedEventResult?.totalChange ?? (totalAfter - totalBefore)
+  const totalPercent = displayedEventResult?.totalPercent ?? (totalBefore > 0 ? Math.round((totalChange / totalBefore) * 100) : 0)
+  const showChangeText = isAnimating || displayedEventResult
+
+  if (isTransitioningYears) {
+    return (
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: '#242424',
+          zIndex: 9999,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 110,
+            fontWeight: 900,
+            color: '#ffffff',
+            letterSpacing: 2,
+            lineHeight: 1,
+          }}
+        >
+          {yearTransition.current}
+        </div>
       </div>
     )
   }
 
   return (
-    <div className='game-screen'>
-      <div id='container'>
-        {assetEntries.map(([name, asset]) => (
-          <h2 key={name}>
-            {name} Value: ${asset.value}
-          </h2>
-        ))}
-        <h2>Total Portfolio: ${totalVal}</h2>
-        <h2>Stability Score: {stabilityScore}</h2>
+    <div>
+      {goalBanner}
+      <h1 style={{ textAlign: 'center', marginBottom: 4 }}>"{effectiveCurrentEvent?.description}"</h1>
+      <div
+        style={{
+          textAlign: 'center',
+          fontSize: 16,
+          fontWeight: 500,
+          fontFamily: "'Courier New', Courier, monospace",
+          color: '#9aa0a6',
+          marginBottom: 8,
+        }}
+      >
+        - {effectiveCurrentEvent?.source ?? 'Unknown source'}
       </div>
-      {Currentevent?.chainName && (
-        <h2>Event Chain: {Currentevent.chainName} ({Currentevent.eventIndex + 1}/{Currentevent.totalEvents})</h2>
+      {effectiveCurrentEvent?.date && (
+        <div style={{ textAlign: 'center', fontSize: 34, fontWeight: 800, color: '#888', marginBottom: 16 }}>{effectiveCurrentEvent.date}</div>
       )}
-      <h1>{Currentevent?.description}</h1>
-      <h1>Sector Changes: {getSectorChangesText()}</h1>
-      <button onClick={handleregen}>Next</button>
+      {eventImageSrc && (
+        <div style={{ textAlign: 'center', marginBottom: 18 }}>
+          <img
+            src={eventImageSrc}
+            alt={`Event ${chronologicalIndex + 1}`}
+            style={{
+              width: 'min(420px, 52vw)',
+              height: 'auto',
+              objectFit: 'contain',
+              borderRadius: 12,
+              border: '1px solid #333',
+            }}
+          />
+        </div>
+      )}
+
+      {/* Total Portfolio - big bold centered, right below headline */}
+      <div style={{ textAlign: 'center', marginBottom: 32 }}>
+        <div style={{ fontSize: 14, color: '#888', marginBottom: 4 }}>Total Portfolio</div>
+        <div style={{ fontSize: 36, fontWeight: 'bold' }}>
+          $
+          {isAnimating ? (
+            <AnimatedValue
+              start={eventAnimating.totalBefore}
+              end={eventAnimating.newTotal}
+              duration={ANIMATION_DURATION_MS}
+            />
+          ) : (
+            totalVal.toLocaleString()
+          )}
+        </div>
+        {showChangeText && totalChange !== 0 && (
+          <div
+            style={{
+              marginTop: 4,
+              fontSize: 18,
+              fontWeight: 600,
+              color: totalChange < 0 ? '#c62828' : '#2e7d32',
+            }}
+          >
+            {totalChange < 0 ? (
+              <>−${Math.abs(totalChange).toLocaleString()} ({totalPercent}%)</>
+            ) : (
+              <>+${totalChange.toLocaleString()} (+{totalPercent}%)</>
+            )}
+          </div>
+        )}
+        {effectiveCurrentEvent?.context && (
+          <div
+            style={{
+              maxWidth: 960,
+              margin: '14px auto 0 auto',
+              fontSize: 16,
+              color: '#b6b6b6',
+              lineHeight: 1.45,
+            }}
+          >
+            {effectiveCurrentEvent.context}
+          </div>
+        )}
+      </div>
+
+      {/* Sector boxes - centered */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 20, marginBottom: 32 }}>
+        {assetEntries.map(([name]) => {
+          const before = isAnimating ? (eventAnimating.beforeValues[name] ?? 0) : (assetStateMap?.[name]?.value ?? 0)
+          const after = isAnimating ? (eventAnimating.afterValues[name] ?? 0) : before
+          const change = (isAnimating ? eventAnimating.changes[name] : displayedEventResult?.changes[name]) ?? { amount: 0, percent: 0 }
+          const isLoss = change.amount < 0
+
+          return (
+            <div
+              key={name}
+              style={{
+                padding: 16,
+                border: '1px solid #333',
+                borderRadius: 8,
+                minWidth: 120,
+                textAlign: 'center',
+              }}
+            >
+              <div
+                style={{ position: 'relative', display: 'inline-block', fontSize: 14, marginBottom: 6, color: '#aaa', cursor: 'help' }}
+                onMouseEnter={() => setHoveredAssetName(name)}
+                onMouseLeave={() => setHoveredAssetName(null)}
+              >
+                {name}
+                {hoveredAssetName === name && ASSET_DESCRIPTIONS[name] && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 'calc(100% + 8px)',
+                      left: '50%',
+                      transform: 'translateX(-50%)',
+                      width: 260,
+                      background: '#1e1e1e',
+                      color: '#f1f1f1',
+                      border: '1px solid #3f3f3f',
+                      borderRadius: 8,
+                      padding: '8px 10px',
+                      fontSize: 12,
+                      lineHeight: 1.4,
+                      zIndex: 25,
+                      textAlign: 'left',
+                    }}
+                  >
+                    {ASSET_DESCRIPTIONS[name]}
+                  </div>
+                )}
+              </div>
+              <div style={{ fontSize: 22, fontWeight: 'bold', marginBottom: 4 }}>
+                $
+                {isAnimating ? (
+                  <AnimatedValue start={before} end={after} duration={ANIMATION_DURATION_MS} />
+                ) : (
+                  (assetStateMap?.[name]?.value ?? 0).toLocaleString()
+                )}
+              </div>
+              {(showChangeText && change.amount !== 0) && (
+                <div
+                  style={{
+                    fontSize: 13,
+                    color: isLoss ? '#c62828' : '#2e7d32',
+                    fontWeight: 600,
+                  }}
+                >
+                  {isLoss ? (
+                    <>−${Math.abs(change.amount).toLocaleString()} ({change.percent}%)</>
+                  ) : (
+                    <>+${change.amount.toLocaleString()} (+{change.percent}%)</>
+                  )}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      {!isAnimating && !isTransitioningYears && (
+        <div style={{ textAlign: 'center' }}>
+          <button onClick={handleEventNext}>Next</button>
+        </div>
+      )}
     </div>
   )
 }

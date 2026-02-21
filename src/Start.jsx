@@ -1,48 +1,40 @@
-import { useEffect, useMemo, useState } from 'react'
-import './Start.css'
+import { useMemo, useState } from 'react'
+
+import AllocationBars from './AllocationBars.jsx'
 import Game from './Game.jsx'
 
+const INITIAL_TOTAL = 50000
 function Start() {
   const [hasStarted, setHasStarted] = useState(false)
-  const [totalVal, setTotalVal] = useState(50000)
-  const [initialVal, setinitialVal] = useState(50000)
-  const [Stock1val, setStock1val] = useState(0)
-  const [Stock2val, setStock2val] = useState(0)
-  const [Realestate, setRealestate] = useState(0)
-  const [Bondsval, setBondsval] = useState(0)
-  const [Cryptoval, setCryptoval] = useState(0)
+  const [initialVal, setinitialVal] = useState(INITIAL_TOTAL)
+  const [Techval, setTechval] = useState(0)
+  const [ConsumerVal, setConsumerVal] = useState(0)
   const [Goldval, setGoldval] = useState(0)
+  const [Energyval, setEnergyval] = useState(0)
+  const [Speculativeval, setSpeculativeval] = useState(0)
 
   const assetsByName = useMemo(
     () => ({
-      'Stock 1': { value: Stock1val, setter: setStock1val },
-      'Stock 2': { value: Stock2val, setter: setStock2val },
-      'Real Estate': { value: Realestate, setter: setRealestate },
-      Bonds: { value: Bondsval, setter: setBondsval },
-      Crypto: { value: Cryptoval, setter: setCryptoval },
+      Tech: { value: Techval, setter: setTechval },
+      Consumer: { value: ConsumerVal, setter: setConsumerVal },
       Gold: { value: Goldval, setter: setGoldval },
+      Energy: { value: Energyval, setter: setEnergyval },
+      Speculative: { value: Speculativeval, setter: setSpeculativeval },
     }),
-    [Stock1val, Stock2val, Realestate, Bondsval, Cryptoval, Goldval],
+    [Techval, ConsumerVal, Goldval, Energyval, Speculativeval],
   )
 
-  useEffect(() => {
-    setTotalVal(
-      initialVal + Stock1val + Stock2val + Realestate + Bondsval + Cryptoval + Goldval,
-    )
-  }, [initialVal, Stock1val, Stock2val, Realestate, Bondsval, Cryptoval, Goldval])
+  const totalAllocated = Techval + ConsumerVal + Goldval + Energyval + Speculativeval
+  const moneyLeft = Math.max(0, INITIAL_TOTAL - totalAllocated)
+  const totalVal = initialVal + totalAllocated
 
-  const handleIncrease = (assetName) => {
-    const asset = assetsByName[assetName]
-    if (!asset || initialVal < 5000) return
-    asset.setter((prev) => prev + 5000)
-    setinitialVal((prev) => Math.max(0, prev - 5000))
+  const handleAssetValueChange = (assetName, newValue) => {
+    assetsByName[assetName]?.setter(newValue)
   }
 
-  const handleDecrease = (assetName) => {
-    const asset = assetsByName[assetName]
-    if (!asset || asset.value < 5000) return
-    asset.setter((prev) => Math.max(0, prev - 5000))
-    setinitialVal((prev) => prev + 5000)
+  const handleStart = () => {
+    setinitialVal(moneyLeft)
+    setHasStarted(true)
   }
 
   if (hasStarted) {
@@ -50,12 +42,11 @@ function Start() {
       <Game
         totalVal={totalVal}
         initialVal={initialVal}
-        Stock1val={Stock1val}
-        Stock2val={Stock2val}
-        Realestate={Realestate}
-        Bondsval={Bondsval}
-        Cryptoval={Cryptoval}
+        Techval={Techval}
+        ConsumerVal={ConsumerVal}
         Goldval={Goldval}
+        Energyval={Energyval}
+        Speculativeval={Speculativeval}
         assetStateMap={assetsByName}
         setInitialVal={setinitialVal}
       />
@@ -64,25 +55,26 @@ function Start() {
 
   return (
     <>
+      <div style={{ padding: '10px 16px', marginBottom: 16, background: '#1a3a1a', color: '#c8e6c9', fontWeight: 'bold', textAlign: 'center', border: '1px solid #2f6b2f', borderRadius: 10 }}>
+        <div>You must end with at least $70,000.</div>
+        <div>If you lose more than 25% of your portfolio, You're fired.</div>
+      </div>
       <div>
         <h1>Please Allocate Assets</h1>
-        <h2>Money left: ${initialVal}</h2>
-        <h2>Total Value: ${totalVal}</h2>
-        <div id='container'>
-          {Object.entries(assetsByName).map(([assetName, asset]) => (
-            <div key={assetName}>
-              <h2>${asset.value}</h2>
-              <h3>{assetName}</h3>
-              <button onClick={() => handleIncrease(assetName)}>▲</button>
-              <button onClick={() => handleDecrease(assetName)}>▼</button>
-            </div>
-          ))}
-        </div>
+        <h2>Money left: ${moneyLeft}</h2>
+        <h2>Total Value: ${INITIAL_TOTAL}</h2>
+      </div>
+      <div id='container'>
+        <AllocationBars
+          assetsByName={assetsByName}
+          totalBudget={INITIAL_TOTAL}
+          onAssetValueChange={handleAssetValueChange}
+        />
       </div>
       <div>
         <button
-          className='startbtn'
-          onClick={() => setHasStarted(true)}
+          style={{ padding: '10px 20px', marginTop: '30px' }}
+          onClick={handleStart}
         >
           Start
         </button>

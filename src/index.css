@@ -66,3 +66,55 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+.game-card {
+  width: 90%;
+  max-width: 600px;
+  min-width: 300px;
+  height: auto; /* Adjust height to fit content */
+  border-radius: 50px;
+  background: #e0e0e0;
+  box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+  text-align: center;
+  transition: border 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  font-weight: bolder;
+  color: black;
+  padding: 30px;
+  margin: 40px auto; /* Center the card */
+}
+
+.game-card:hover {
+  border: 1px solid black;
+  transform: scale(1.05);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.choices button {
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.choices button:hover {
+  background-color: #e0e0e0;
+}
+
+.choices button:active {
+  transform: scale(0.98);
+}

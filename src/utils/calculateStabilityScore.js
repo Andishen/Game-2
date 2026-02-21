@@ -7,7 +7,7 @@ export const calculateStabilityScore = (
   currentPhase // 0, 1, or 2
 ) => {
   // Define risk categories for assets
-  const riskAssets = ['Stock 1', 'Stock 2', 'Crypto'];
+  const riskAssets = ['Tech', 'Speculative'];
 
   // --- 1. Concentration Score (using Herfindahl-Hirschman Index) ---
   const totalAssetValue = Object.values(assetValues).reduce((sum, value) => sum + (value || 0), 0);

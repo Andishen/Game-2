@@ -2,133 +2,58 @@ export default function Events() {
   // Phase 0: Growth Events (Mild positive effects)
   const growthEventChains = [
     {
-      name: 'Tech Innovation Boom',
+      name: 'The Dot-Com Ascent (1995–1999)',
       events: [
         {
-          description: 'Major tech companies announce breakthrough AI developments, sparking investor excitement.',
+          id: 1,
+          date: '1995–1999',
+          description: "Netscape's IPO Soars to the Stratosphere",
+          source: 'The Wall Street Journal (Aug 10, 1995)',
+          context: 'The commercialization of the internet led to a massive speculative rally in tech startups. Investors prioritized "clicks" and growth over actual profitability, inflating a massive bubble.',
           sectors: [
-            { name: 'Stock 1', percentage: 1.12, change: 12 },
-            { name: 'Stock 2', percentage: 1.08, change: 8 },
+            { name: 'Tech', percentage: 3.0, change: 200 },
+            { name: 'Consumer', percentage: 1.2, change: 20 },
+            { name: 'Gold', percentage: 0.8, change: -20 },
+            { name: 'Energy', percentage: 1.1, change: 10 },
+            { name: 'Speculative', percentage: 4.0, change: 300 },
           ],
         },
+      ],
+    },
+    {
+      name: 'The Housing Boom (2003–2006)',
+      events: [
         {
-          description: 'The AI revolution spreads to healthcare and finance sectors, creating widespread optimism.',
+          id: 2,
+          date: '2003–2006',
+          description: "Home Prices Jumped 12.5% in Past Year, Biggest Gain Since '79",
+          source: 'The Washington Post (May 2005)',
+          context: 'Low rates and loose lending standards drove a record surge in home valuations. This increased "perceived wealth," fueling a massive spike in consumer discretionary spending.',
           sectors: [
-            { name: 'Stock 1', percentage: 1.15, change: 15 },
-            { name: 'Stock 2', percentage: 1.10, change: 10 },
-            { name: 'Bonds', percentage: 1.03, change: 3 },
-            { name: 'Gold', percentage: 1.01, change: 1 },
+            { name: 'Tech', percentage: 1.2, change: 20 },
+            { name: 'Consumer', percentage: 1.8, change: 80 },
+            { name: 'Gold', percentage: 1.1, change: 10 },
+            { name: 'Energy', percentage: 1.3, change: 30 },
+            { name: 'Speculative', percentage: 1.5, change: 50 },
           ],
         },
+      ],
+    },
+    {
+      name: 'The Crypto Genesis (2017)',
+      events: [
         {
-          description: 'Tech stocks reach new heights as institutional investors pour money into innovation.',
+          id: 3,
+          date: '2017',
+          description: 'Bitcoin Price Hits $10,000 for the First Time',
+          source: 'Reuters (Nov 28, 2017)',
+          context: 'Digital assets saw explosive growth, bringing speculative mania back to the forefront. This liquidity wave pushed both crypto and high-growth tech stocks to new highs.',
           sectors: [
-            { name: 'Stock 1', percentage: 1.18, change: 18 },
-            { name: 'Crypto', percentage: 1.10, change: 10 },
+            { name: 'Tech', percentage: 1.5, change: 50 },
+            { name: 'Consumer', percentage: 1.1, change: 10 },
             { name: 'Gold', percentage: 1.0, change: 0 },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'Economic Expansion',
-      events: [
-        {
-          description: 'Strong GDP growth and low unemployment boost consumer confidence across all markets.',
-          sectors: [
-            { name: 'Stock 1', percentage: 1.10, change: 10 },
-            { name: 'Stock 2', percentage: 1.10, change: 10 },
-            { name: 'Real Estate', percentage: 1.08, change: 8 },
-            { name: 'Gold', percentage: 0.99, change: -1 },
-          ],
-        },
-        {
-          description: 'Corporate earnings exceed expectations, driving stock market rallies.',
-          sectors: [
-            { name: 'Stock 1', percentage: 1.12, change: 12 },
-            { name: 'Stock 2', percentage: 1.12, change: 12 },
-            { name: 'Bonds', percentage: 1.02, change: 2 },
-            { name: 'Gold', percentage: 1.0, change: 0 },
-          ],
-        },
-        {
-          description: 'Real estate markets surge as demand for commercial and residential properties increases.',
-          sectors: [
-            { name: 'Real Estate', percentage: 1.15, change: 15 },
-            { name: 'Stock 2', percentage: 1.05, change: 5 },
-            { name: 'Gold', percentage: 1.01, change: 1 },
-          ],
-        },
-        {
-          description: 'The economic boom creates a positive feedback loop, lifting all asset classes.',
-          sectors: [
-            { name: 'Stock 1', percentage: 1.08, change: 8 },
-            { name: 'Stock 2', percentage: 1.08, change: 8 },
-            { name: 'Real Estate', percentage: 1.05, change: 5 },
-            { name: 'Bonds', percentage: 1.03, change: 3 },
-            { name: 'Gold', percentage: 0.99, change: -1 },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'Green Energy Revolution',
-      events: [
-        {
-          description: 'Breakthrough in renewable energy technology attracts massive investment.',
-          sectors: [
-            { name: 'Stock 2', percentage: 1.20, change: 20 },
-            { name: 'Stock 1', percentage: 1.05, change: 5 },
-          ],
-        },
-        {
-          description: 'Governments worldwide announce ambitious green energy initiatives and subsidies.',
-          sectors: [
-            { name: 'Stock 2', percentage: 1.15, change: 15 },
-            { name: 'Real Estate', percentage: 1.08, change: 8 },
-          ],
-        },
-        {
-          description: 'Traditional energy companies pivot to renewables, creating market-wide momentum.',
-          sectors: [
-            { name: 'Stock 2', percentage: 1.12, change: 12 },
-            { name: 'Stock 1', percentage: 1.08, change: 8 },
-            { name: 'Bonds', percentage: 1.04, change: 4 },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'Digital Transformation',
-      events: [
-        {
-          description: 'Cryptocurrency adoption accelerates as major retailers begin accepting digital payments.',
-          sectors: [
-            { name: 'Crypto', percentage: 1.25, change: 25 },
-            { name: 'Stock 1', percentage: 1.08, change: 8 },
-          ],
-        },
-        {
-          description: 'Blockchain technology gains mainstream acceptance, boosting tech and crypto sectors.',
-          sectors: [
-            { name: 'Crypto', percentage: 1.20, change: 20 },
-            { name: 'Stock 1', percentage: 1.10, change: 10 },
-            { name: 'Stock 2', percentage: 1.05, change: 5 },
-          ],
-        },
-        {
-          description: 'The digital economy expands rapidly, creating new investment opportunities across sectors.',
-          sectors: [
-            { name: 'Crypto', percentage: 1.15, change: 15 },
-            { name: 'Stock 1', percentage: 1.12, change: 12 },
-            { name: 'Real Estate', percentage: 1.05, change: 5 },
-          ],
-        },
-        {
-          description: 'Institutional investors enter the crypto market, bringing stability and growth.',
-          sectors: [
-            { name: 'Crypto', percentage: 1.18, change: 18 },
-            { name: 'Bonds', percentage: 1.02, change: 2 },
+            { name: 'Energy', percentage: 1.1, change: 10 },
+            { name: 'Speculative', percentage: 6.0, change: 500 },
           ],
         },
       ],
@@ -138,139 +63,39 @@ export default function Events() {
   // Phase 1: Minor Drops (Moderate negative effects)
   const minorDropChains = [
     {
-      name: 'Regulatory Uncertainty',
+      name: 'The Gulf War Oil Spike (1990)',
       events: [
         {
-          description: 'New data privacy regulations create uncertainty in the tech sector.',
+          id: 4,
+          date: '1990',
+          description: "Oil Prices Soar on News of Iraq's Invasion of Kuwait",
+          source: 'Associated Press (Aug 2, 1990)',
+          context: 'Geopolitical instability in the Middle East caused an immediate spike in energy costs. Higher fuel prices squeezed consumer spending while boosting energy sector profits.',
           sectors: [
-            { name: 'Stock 1', percentage: 0.92, change: -8 },
-            { name: 'Crypto', percentage: 0.95, change: -5 },
-            { name: 'Gold', percentage: 1.02, change: 2 },
-          ],
-        },
-        {
-          description: 'The regulatory environment becomes more complex, affecting multiple industries.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.90, change: -10 },
-            { name: 'Stock 2', percentage: 0.93, change: -7 },
-            { name: 'Real Estate', percentage: 0.96, change: -4 },
-            { name: 'Gold', percentage: 1.03, change: 3 },
-          ],
-        },
-        {
-          description: 'Compliance costs rise across sectors, putting pressure on profit margins.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.88, change: -12 },
-            { name: 'Stock 2', percentage: 0.90, change: -10 },
-            { name: 'Bonds', percentage: 0.97, change: -3 },
-            { name: 'Gold', percentage: 1.05, change: 5 },
-          ],
-        },
-        {
-          description: 'Market volatility increases as investors wait for regulatory clarity.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.90, change: -10 },
-            { name: 'Stock 2', percentage: 0.92, change: -8 },
-            { name: 'Crypto', percentage: 0.88, change: -12 },
-            { name: 'Gold', percentage: 1.04, change: 4 },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'Inflationary Pressures',
-      events: [
-        {
-          description: 'Rising inflation concerns lead to market jitters and increased volatility.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.94, change: -6 },
-            { name: 'Stock 2', percentage: 0.94, change: -6 },
-            { name: 'Bonds', percentage: 0.96, change: -4 },
-            { name: 'Gold', percentage: 1.06, change: 6 },
-          ],
-        },
-        {
-          description: 'The central bank signals potential interest rate hikes, cooling investor sentiment.',
-          sectors: [
-            { name: 'Real Estate', percentage: 0.90, change: -10 },
-            { name: 'Bonds', percentage: 0.92, change: -8 },
-            { name: 'Stock 2', percentage: 0.95, change: -5 },
-            { name: 'Gold', percentage: 1.08, change: 8 },
-          ],
-        },
-        {
-          description: 'Higher borrowing costs slow down economic growth and reduce investment activity.',
-          sectors: [
-            { name: 'Real Estate', percentage: 0.88, change: -12 },
-            { name: 'Stock 1', percentage: 0.92, change: -8 },
-            { name: 'Stock 2', percentage: 0.92, change: -8 },
+            { name: 'Tech', percentage: 1.0, change: 0 },
+            { name: 'Consumer', percentage: 0.9, change: -10 },
             { name: 'Gold', percentage: 1.1, change: 10 },
+            { name: 'Energy', percentage: 1.5, change: 50 },
+            { name: 'Speculative', percentage: 0.9, change: -10 },
           ],
         },
       ],
     },
     {
-      name: 'Supply Chain Disruptions',
+      name: 'The China WTO Entry (2001)',
       events: [
         {
-          description: 'International trade tensions disrupt global supply chains.',
+          id: 5,
+          date: '2001',
+          description: 'W.T.O. Confirms China’s Admission After 15-Year Effort',
+          source: 'The New York Times (Nov 11, 2001)',
+          context: 'China’s entry into the global trade system shifted manufacturing eastward and created massive demand for raw materials. This fueled a long-term "supercycle" for energy and commodities.',
           sectors: [
-            { name: 'Stock 2', percentage: 0.90, change: -10 },
-            { name: 'Stock 1', percentage: 0.93, change: -7 },
-          ],
-        },
-        {
-          description: 'Manufacturing delays spread across industries, affecting production and sales.',
-          sectors: [
-            { name: 'Stock 2', percentage: 0.88, change: -12 },
-            { name: 'Stock 1', percentage: 0.90, change: -10 },
-            { name: 'Real Estate', percentage: 0.95, change: -5 },
-          ],
-        },
-        {
-          description: 'The disruptions lead to higher costs and reduced corporate earnings.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.90, change: -10 },
-            { name: 'Stock 2', percentage: 0.88, change: -12 },
-            { name: 'Bonds', percentage: 0.96, change: -4 },
-          ],
-        },
-        {
-          description: 'Market confidence wavers as supply chain issues persist longer than expected.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.92, change: -8 },
-            { name: 'Stock 2', percentage: 0.90, change: -10 },
-            { name: 'Crypto', percentage: 0.93, change: -7 },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'Market Correction',
-      events: [
-        {
-          description: 'Overvalued stocks begin to correct as investors take profits.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.92, change: -8 },
-            { name: 'Stock 2', percentage: 0.93, change: -7 },
-            { name: 'Crypto', percentage: 0.90, change: -10 },
-          ],
-        },
-        {
-          description: 'The correction spreads as fear of a broader market downturn grows.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.88, change: -12 },
-            { name: 'Stock 2', percentage: 0.90, change: -10 },
-            { name: 'Real Estate', percentage: 0.94, change: -6 },
-          ],
-        },
-        {
-          description: 'Investors seek safer assets, causing a flight to quality.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.90, change: -10 },
-            { name: 'Stock 2', percentage: 0.92, change: -8 },
-            { name: 'Crypto', percentage: 0.85, change: -15 },
-            { name: 'Bonds', percentage: 1.02, change: 2 },
+            { name: 'Tech', percentage: 0.9, change: -10 },
+            { name: 'Consumer', percentage: 1.1, change: 10 },
+            { name: 'Gold', percentage: 1.3, change: 30 },
+            { name: 'Energy', percentage: 1.8, change: 80 },
+            { name: 'Speculative', percentage: 0.7, change: -30 },
           ],
         },
       ],
@@ -280,178 +105,114 @@ export default function Events() {
   // Phase 2: Major Crashes (Severe negative effects)
   const majorCrashChains = [
     {
-      name: 'Global Financial Crisis',
+      name: 'The Volcker Shock (1980–1982)',
       events: [
         {
-          description: 'A major bank failure triggers panic across financial markets worldwide.',
+          id: 6,
+          date: '1980–1982',
+          description: 'Prime Rate Hits Record 21.5%; Stocks and Bonds Fall Sharply',
+          source: 'The New York Times (Dec 20, 1980)',
+          context: 'The Fed raised interest rates to historic highs to aggressively break hyper-inflation. This stopped price spirals but triggered a severe recession and crushed speculative assets.',
           sectors: [
-            { name: 'Stock 1', percentage: 0.9, change: -10 },
-            { name: 'Stock 2', percentage: 0.9, change: -10 },
-            { name: 'Bonds', percentage: 0.95, change: -5 },
-            { name: 'Gold', percentage: 1.1, change: 10 },
-          ],
-        },
-        {
-          description: 'Credit markets freeze as banks stop lending, causing widespread economic damage.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.88, change: -12 },
-            { name: 'Stock 2', percentage: 0.88, change: -12 },
-            { name: 'Real Estate', percentage: 0.92, change: -8 },
-            { name: 'Bonds', percentage: 0.92, change: -8 },
-            { name: 'Gold', percentage: 1.12, change: 12 },
-          ],
-        },
-        {
-          description: 'The crisis deepens as unemployment rises and consumer spending collapses.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.85, change: -15 },
-            { name: 'Stock 2', percentage: 0.85, change: -15 },
-            { name: 'Real Estate', percentage: 0.9, change: -10 },
-            { name: 'Crypto', percentage: 0.88, change: -12 },
-            { name: 'Gold', percentage: 1.15, change: 15 },
-          ],
-        },
-        {
-          description: 'Governments struggle to contain the crisis as markets continue to plummet.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.82, change: -18 },
-            { name: 'Stock 2', percentage: 0.82, change: -18 },
-            { name: 'Real Estate', percentage: 0.88, change: -12 },
-            { name: 'Bonds', percentage: 0.9, change: -10 },
-            { name: 'Crypto', percentage: 0.85, change: -15 },
-            { name: 'Gold', percentage: 1.18, change: 18 },
+            { name: 'Tech', percentage: 0.8, change: -20 },
+            { name: 'Consumer', percentage: 0.9, change: -10 },
+            { name: 'Gold', percentage: 0.7, change: -30 },
+            { name: 'Energy', percentage: 0.9, change: -10 },
+            { name: 'Speculative', percentage: 0.5, change: -50 },
           ],
         },
       ],
     },
     {
-      name: 'Cyber Warfare & Infrastructure Collapse',
+      name: 'Black Monday (1987)',
       events: [
         {
-          description: 'A coordinated cyberattack targets critical infrastructure, causing massive disruptions.',
+          id: 7,
+          date: '1987',
+          description: 'Stocks Plunge 508 Points, a Drop of 22.6%; 604 Million Shares Traded, a Record',
+          source: 'The New York Times (Oct 20, 1987)',
+          context: 'A sudden global flash crash occurred due to early program trading and market panic. It remains the largest one-day percentage drop in Dow history, though markets recovered quickly.',
           sectors: [
-            { name: 'Stock 1', percentage: 0.88, change: -12 },
-            { name: 'Crypto', percentage: 0.82, change: -18 },
-            { name: 'Gold', percentage: 1.1, change: 10 },
-          ],
-        },
-        {
-          description: 'The attacks spread to financial systems, causing trading halts and market chaos.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.85, change: -15 },
-            { name: 'Stock 2', percentage: 0.9, change: -10 },
-            { name: 'Crypto', percentage: 0.8, change: -20 },
-            { name: 'Bonds', percentage: 0.95, change: -5 },
-            { name: 'Gold', percentage: 1.15, change: 15 },
-          ],
-        },
-        {
-          description: 'Economic activity grinds to a halt as critical systems remain compromised.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.82, change: -18 },
-            { name: 'Stock 2', percentage: 0.88, change: -12 },
-            { name: 'Real Estate', percentage: 0.92, change: -8 },
-            { name: 'Crypto', percentage: 0.78, change: -22 },
+            { name: 'Tech', percentage: 0.8, change: -20 },
+            { name: 'Consumer', percentage: 0.85, change: -15 },
             { name: 'Gold', percentage: 1.2, change: 20 },
-          ],
-        },
-        {
-          description: 'The full extent of the damage becomes clear as markets crash across all sectors.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.8, change: -20 },
-            { name: 'Stock 2', percentage: 0.85, change: -15 },
-            { name: 'Real Estate', percentage: 0.9, change: -10 },
-            { name: 'Bonds', percentage: 0.92, change: -8 },
-            { name: 'Crypto', percentage: 0.75, change: -25 },
-            { name: 'Gold', percentage: 1.25, change: 25 },
+            { name: 'Energy', percentage: 0.8, change: -20 },
+            { name: 'Speculative', percentage: 0.75, change: -25 },
           ],
         },
       ],
     },
     {
-      name: 'Pandemic & Economic Collapse',
+      name: 'The Dot-Com Bust (2000–2002)',
       events: [
         {
-          description: 'A new pandemic emerges, forcing widespread lockdowns and economic shutdowns.',
+          id: 8,
+          date: '2000–2002',
+          description: 'Nasdaq Suffers Its Worst Week Ever as Tech Selloff Deepens',
+          source: 'CNN Money (Apr 14, 2000)',
+          context: 'The tech bubble burst as investors realized many internet firms had no path to profit. Massive capital fled the tech sector, though diversified consumer staples remained relatively stable.',
           sectors: [
-            { name: 'Stock 1', percentage: 0.92, change: -8 },
-            { name: 'Stock 2', percentage: 0.92, change: -8 },
-            { name: 'Real Estate', percentage: 0.95, change: -5 },
-            { name: 'Gold', percentage: 1.05, change: 5 },
-          ],
-        },
-        {
-          description: 'Businesses collapse as supply chains break down and consumer demand evaporates.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.88, change: -12 },
-            { name: 'Stock 2', percentage: 0.88, change: -12 },
-            { name: 'Real Estate', percentage: 0.9, change: -10 },
-            { name: 'Bonds', percentage: 0.95, change: -5 },
+            { name: 'Tech', percentage: 0.5, change: -50 },
+            { name: 'Consumer', percentage: 1.1, change: 10 },
             { name: 'Gold', percentage: 1.1, change: 10 },
-          ],
-        },
-        {
-          description: 'Unemployment reaches record levels as entire industries face extinction.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.82, change: -18 },
-            { name: 'Stock 2', percentage: 0.82, change: -18 },
-            { name: 'Real Estate', percentage: 0.88, change: -12 },
-            { name: 'Crypto', percentage: 0.9, change: -10 },
-            { name: 'Gold', percentage: 1.15, change: 15 },
-          ],
-        },
-        {
-          description: 'The global economy enters a depression as recovery seems increasingly distant.',
-          sectors: [
-            { name: 'Stock 1', percentage: 0.8, change: -20 },
-            { name: 'Stock 2', percentage: 0.8, change: -20 },
-            { name: 'Real Estate', percentage: 0.85, change: -15 },
-            { name: 'Bonds', percentage: 0.92, change: -8 },
-            { name: 'Crypto', percentage: 0.88, change: -12 },
-            { name: 'Gold', percentage: 1.2, change: 20 },
+            { name: 'Energy', percentage: 1.0, change: 0 },
+            { name: 'Speculative', percentage: 0.2, change: -80 },
           ],
         },
       ],
     },
     {
-      name: 'Housing Bubble Burst & Real Estate Crash',
+      name: 'The Great Recession (2008)',
       events: [
         {
-          description: 'Signs of a housing bubble emerge as property prices become unsustainable.',
+          id: 9,
+          date: '2008',
+          description: 'Lehman Files for Bankruptcy; Merrill Is Sold',
+          source: 'The New York Times (Sept 15, 2008)',
+          context: 'The subprime mortgage market collapsed, triggering a global banking crisis and the failure of major financial institutions. Gold surged as investors sought safety from a crashing stock market.',
           sectors: [
-            { name: 'Real Estate', percentage: 0.95, change: -5 },
-            { name: 'Stock 2', percentage: 0.98, change: -2 },
-          ],
-        },
-        {
-          description: 'The bubble begins to burst as mortgage defaults surge and property values plummet.',
-          sectors: [
-            { name: 'Real Estate', percentage: 0.88, change: -12 },
-            { name: 'Stock 2', percentage: 0.92, change: -8 },
-            { name: 'Bonds', percentage: 0.95, change: -5 },
-          ],
-        },
-        {
-          description: 'The real estate crash triggers a banking crisis as mortgage-backed securities collapse.',
-          sectors: [
-            { name: 'Real Estate', percentage: 0.82, change: -18 },
-            { name: 'Stock 1', percentage: 0.9, change: -10 },
-            { name: 'Stock 2', percentage: 0.9, change: -10 },
-            { name: 'Bonds', percentage: 0.9, change: -10 },
-          ],
-        },
-        {
-          description: 'The crisis spreads globally as real estate markets worldwide face collapse.',
-          sectors: [
-            { name: 'Real Estate', percentage: 0.8, change: -20 },
-            { name: 'Stock 1', percentage: 0.88, change: -12 },
-            { name: 'Stock 2', percentage: 0.88, change: -12 },
-            { name: 'Bonds', percentage: 0.88, change: -12 },
-            { name: 'Crypto', percentage: 0.92, change: -8 },
+            { name: 'Tech', percentage: 0.8, change: -20 },
+            { name: 'Consumer', percentage: 0.75, change: -25 },
+            { name: 'Gold', percentage: 1.4, change: 40 },
+            { name: 'Energy', percentage: 0.7, change: -30 },
+            { name: 'Speculative', percentage: 0.6, change: -40 },
           ],
         },
       ],
     },
+    {
+      name: 'The COVID-19 Lockdown (2020)',
+      events: [
+        {
+          id: 10,
+          date: '2020',
+          description: 'Oil Prices Go Negative for the First Time in History',
+          source: 'The Guardian (Apr 20, 2020)',
+          context: 'Global lockdowns stopped all travel, causing an oil glut so severe that prices fell below zero. Simultaneously, the shift to remote work made Big Tech more dominant and profitable than ever.',
+          sectors: [
+            { name: 'Tech', percentage: 1.6, change: 60 },
+            { name: 'Consumer', percentage: 1.1, change: 10 },
+            { name: 'Gold', percentage: 1.2, change: 20 },
+            { name: 'Energy', percentage: 0.5, change: -50 },
+            { name: 'Speculative', percentage: 0.8, change: -20 },
+          ],
+        },
+      ],
+    },
+  ]
+
+  // All 10 events in chronological order (earliest to latest)
+  const chronologicalEventChains = [
+    majorCrashChains[0], // Volcker Shock (1980)
+    majorCrashChains[1], // Black Monday (1987)
+    minorDropChains[0],  // Gulf War (1990)
+    growthEventChains[0], // Dot-Com Ascent (1995)
+    majorCrashChains[2], // Dot-Com Bust (2000)
+    minorDropChains[1],  // China WTO Entry (2001)
+    growthEventChains[1], // Housing Boom (2003)
+    majorCrashChains[3], // Great Recession (2008)
+    growthEventChains[2], // Crypto Genesis (2017)
+    majorCrashChains[4], // COVID-19 (2020)
   ]
 
   const getNegativeEventChainForSector = (offendingSector) => {
@@ -468,7 +229,6 @@ export default function Events() {
       return chainsForSector[randomIndex];
     }
 
-    // Fallback: return a random negative chain if no specific one is found
     const randomIndex = Math.floor(Math.random() * negativeChains.length);
     return negativeChains[randomIndex];
   };
@@ -477,6 +237,7 @@ export default function Events() {
     growthEventChains,
     minorDropChains,
     majorCrashChains,
+    chronologicalEventChains,
     getNegativeEventChainForSector,
   };
 }
