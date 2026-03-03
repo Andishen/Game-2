@@ -62,6 +62,7 @@ function Game({
   Speculativeval,
   assetStateMap,
   setInitialVal,
+  onGameComplete,
 }) {
   const eventData = Events()
   const chronologicalChains = eventData.chronologicalEventChains
@@ -78,6 +79,8 @@ function Game({
   const [currentChain, setCurrentChain] = useState(() => chronologicalChains[0])
   const [currentEventIndex, setCurrentEventIndex] = useState(0)
   const hasStartedFirstEventRef = useRef(false)
+  const hasReportedEndRef = useRef(false)
+  const [isSubmittingFiredResult, setIsSubmittingFiredResult] = useState(false)
 
   const getEventFromChain = (chain) => {
     if (!chain?.events?.[0]) return null
@@ -335,12 +338,40 @@ function Game({
     </div>
   )
 
+  useEffect(() => {
+    if (hasReportedEndRef.current) return
+    if (!isGameEnd) return
+    hasReportedEndRef.current = true
+    if (typeof onGameComplete === 'function') {
+      onGameComplete({
+        finalMoney: totalVal,
+        fired: false,
+      })
+    }
+  }, [isGameEnd, onGameComplete, totalVal])
+
+  const handleFiredNext = async () => {
+    if (isSubmittingFiredResult) return
+    setIsSubmittingFiredResult(true)
+    if (typeof onGameComplete === 'function') {
+      await onGameComplete({
+        finalMoney: totalVal,
+        fired: true,
+      })
+    }
+  }
+
   if (isFired) {
     return (
       <div>
         {goalBanner}
         <h1 style={{ textAlign: 'center', color: '#c62828', marginTop: 48 }}>You're Fired!</h1>
         <p style={{ textAlign: 'center' }}>You lost more than 25% of your portfolio in one turn.</p>
+        <div style={{ textAlign: 'center', marginTop: 24 }}>
+          <button onClick={handleFiredNext} disabled={isSubmittingFiredResult}>
+            Next
+          </button>
+        </div>
       </div>
     )
   }
@@ -363,21 +394,18 @@ function Game({
 
   if (isAllocating) {
     return (
-      <>
-        {goalBanner}
-        <Allocate
-          totalVal={totalVal}
-          initialVal={initialVal}
-          Techval={Techval}
-          ConsumerVal={ConsumerVal}
-          Goldval={Goldval}
-          Energyval={Energyval}
-          Speculativeval={Speculativeval}
-          assetStateMap={assetStateMap}
-          setInitialVal={setInitialVal}
-          onDone={handleAllocationContinue}
-        />
-      </>
+      <Allocate
+        totalVal={totalVal}
+        initialVal={initialVal}
+        Techval={Techval}
+        ConsumerVal={ConsumerVal}
+        Goldval={Goldval}
+        Energyval={Energyval}
+        Speculativeval={Speculativeval}
+        assetStateMap={assetStateMap}
+        setInitialVal={setInitialVal}
+        onDone={handleAllocationContinue}
+      />
     )
   }
 
@@ -444,7 +472,7 @@ function Game({
         - {effectiveCurrentEvent?.source ?? 'Unknown source'}
       </div>
       {effectiveCurrentEvent?.date && (
-        <div style={{ textAlign: 'center', fontSize: 34, fontWeight: 800, color: '#888', marginBottom: 16 }}>{effectiveCurrentEvent.date}</div>
+        <div style={{ textAlign: 'center', fontSize: 46, fontWeight: 900, color: '#a8a8a8', marginBottom: 16 }}>{effectiveCurrentEvent.date}</div>
       )}
       {eventImageSrc && (
         <div style={{ textAlign: 'center', marginBottom: 18 }}>
@@ -498,9 +526,10 @@ function Game({
             style={{
               maxWidth: 960,
               margin: '14px auto 0 auto',
-              fontSize: 16,
-              color: '#b6b6b6',
-              lineHeight: 1.45,
+              fontSize: 20,
+              fontWeight: 600,
+              color: '#cfcfcf',
+              lineHeight: 1.5,
             }}
           >
             {effectiveCurrentEvent.context}

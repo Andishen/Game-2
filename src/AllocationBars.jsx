@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ASSET_DESCRIPTIONS } from './constants/assetDescriptions.js'
 
-const SEGMENT_COUNT = 60
+const SEGMENT_COUNT = 50
 const SEGMENT_VALUE = 1000
 
 const ASSET_COLORS = {
@@ -134,7 +134,6 @@ function AllocationBars({ assetsByName, totalBudget, onAssetValueChange }) {
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'flex-end',
                 gap: 2,
                 width: 56,
                 height: 360,
@@ -157,7 +156,8 @@ function AllocationBars({ assetsByName, totalBudget, onAssetValueChange }) {
                     onClick={() => updateAssetFromSegments(assetName, segmentNumberFromBottom)}
                     style={{
                       width: '100%',
-                      height: 4,
+                      flex: 1,
+                      minHeight: 0,
                       borderRadius: 2,
                       background: isFilled ? assetColor : '#2a2a2a',
                       transition: 'background-color 120ms linear',

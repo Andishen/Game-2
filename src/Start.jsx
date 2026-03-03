@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 
 import AllocationBars from './AllocationBars.jsx'
 import Game from './Game.jsx'
+import GoalTimerBanner from './GoalTimerBanner.jsx'
+import { useCountdown } from './hooks/useCountdown.js'
 
 const INITIAL_TOTAL = 50000
-function Start() {
+
+function Start({ onGameComplete }) {
   const [hasStarted, setHasStarted] = useState(false)
   const [initialVal, setinitialVal] = useState(INITIAL_TOTAL)
   const [Techval, setTechval] = useState(0)
@@ -27,15 +30,19 @@ function Start() {
   const totalAllocated = Techval + ConsumerVal + Goldval + Energyval + Speculativeval
   const moneyLeft = Math.max(0, INITIAL_TOTAL - totalAllocated)
   const totalVal = initialVal + totalAllocated
+  const hasStartedRef = useRef(false)
 
   const handleAssetValueChange = (assetName, newValue) => {
     assetsByName[assetName]?.setter(newValue)
   }
 
-  const handleStart = () => {
+  const handleStart = useCallback(() => {
+    if (hasStartedRef.current) return
+    hasStartedRef.current = true
     setinitialVal(moneyLeft)
     setHasStarted(true)
-  }
+  }, [moneyLeft])
+  const secondsLeft = useCountdown(60, handleStart)
 
   if (hasStarted) {
     return (
@@ -49,20 +56,18 @@ function Start() {
         Speculativeval={Speculativeval}
         assetStateMap={assetsByName}
         setInitialVal={setinitialVal}
+        onGameComplete={onGameComplete}
       />
     )
   }
 
   return (
-    <>
-      <div style={{ padding: '10px 16px', marginBottom: 16, background: '#1a3a1a', color: '#c8e6c9', fontWeight: 'bold', textAlign: 'center', border: '1px solid #2f6b2f', borderRadius: 10 }}>
-        <div>You must end with at least $70,000.</div>
-        <div>If you lose more than 25% of your portfolio, You're fired.</div>
-      </div>
+    <div>
+      <GoalTimerBanner secondsLeft={secondsLeft} />
       <div>
         <h1>Please Allocate Assets</h1>
-        <h2>Money left: ${moneyLeft}</h2>
-        <h2>Total Value: ${INITIAL_TOTAL}</h2>
+        <h2>Money left: ${moneyLeft.toLocaleString()}</h2>
+        <h2>Total Value: ${INITIAL_TOTAL.toLocaleString()}</h2>
       </div>
       <div id='container'>
         <AllocationBars
@@ -79,7 +84,7 @@ function Start() {
           Start
         </button>
       </div>
-    </>
+    </div>
   )
 }
 

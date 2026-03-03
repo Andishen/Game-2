@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import './Start.css'
 import AllocationBars from './AllocationBars.jsx'
+import GoalTimerBanner from './GoalTimerBanner.jsx'
+import { useCountdown } from './hooks/useCountdown.js'
 
 function Allocate({
   totalVal,
@@ -42,12 +44,16 @@ function Allocate({
     0
   )
   const currentInitialVal = Math.max(0, totalVal - totalAllocated)
+  const hasCompletedRef = useRef(false)
 
   const handleAssetValueChange = (assetName, newValue) => {
     localAssetsByName[assetName]?.setter(newValue)
   }
 
-  const handleDone = () => {
+  const handleDone = useCallback(() => {
+    if (hasCompletedRef.current) return
+    hasCompletedRef.current = true
+
     assetStateMap.Tech.setter(localTechval)
     assetStateMap.Consumer.setter(localConsumerVal)
     assetStateMap.Gold.setter(localGoldval)
@@ -63,14 +69,31 @@ function Allocate({
       Speculative: localSpeculativeval,
       cash: currentInitialVal,
     })
-  }
+  }, [
+    assetStateMap.Consumer,
+    assetStateMap.Energy,
+    assetStateMap.Gold,
+    assetStateMap.Speculative,
+    assetStateMap.Tech,
+    currentInitialVal,
+    localConsumerVal,
+    localEnergyval,
+    localGoldval,
+    localSpeculativeval,
+    localTechval,
+    onDone,
+    setInitialVal,
+  ])
+
+  const secondsLeft = useCountdown(60, handleDone)
 
   return (
     <div className='game-screen'>
+      <GoalTimerBanner secondsLeft={secondsLeft} />
       <div>
         <h1>Re-allocate Assets</h1>
-        <h2>Money left: ${currentInitialVal}</h2>
-        <h2>Total Value: ${totalVal}</h2>
+        <h2>Money left: ${currentInitialVal.toLocaleString()}</h2>
+        <h2>Total Value: ${totalVal.toLocaleString()}</h2>
 
         <div id='container'>
           <AllocationBars
